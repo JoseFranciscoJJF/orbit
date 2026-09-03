@@ -1,0 +1,11 @@
+.orbit-footer {
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}

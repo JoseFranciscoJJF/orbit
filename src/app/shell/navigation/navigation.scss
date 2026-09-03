@@ -1,0 +1,25 @@
+.orbit-navigation {
+  display: flex;
+  gap: var(--space-5);
+
+  a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid transparent;
+    transition:
+      color var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &.is-active {
+      color: var(--color-accent-blue);
+      border-bottom-color: var(--color-accent-blue);
+    }
+  }
+}
