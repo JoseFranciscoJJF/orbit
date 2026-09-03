@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [],
+  imports: [TranslocoPipe],
   selector: 'orbit-footer',
   styleUrl: './footer.scss',
   templateUrl: './footer.html',

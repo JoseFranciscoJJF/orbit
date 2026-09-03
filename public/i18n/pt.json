@@ -1,0 +1,10 @@
+{
+  "nav": {
+    "astronomy": "Astronomia",
+    "neo": "Objetos Próximos da Terra",
+    "about": "Sobre"
+  },
+  "footer": {
+    "credit": "Dados científicos cortesia da NASA."
+  }
+}

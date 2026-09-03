@@ -1,0 +1,10 @@
+{
+  "nav": {
+    "astronomy": "Astronomy",
+    "neo": "Near-Earth Objects",
+    "about": "About"
+  },
+  "footer": {
+    "credit": "Scientific data courtesy of NASA."
+  }
+}
