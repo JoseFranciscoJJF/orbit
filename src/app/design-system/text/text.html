@@ -1,0 +1,10 @@
+<ng-template #content><ng-content /></ng-template>
+@if (tag() === 'span') {
+  <span class="orbit-text orbit-text--{{ size() }} orbit-text--{{ tone() }}">
+    <ng-container *ngTemplateOutlet="content" />
+  </span>
+} @else {
+  <p class="orbit-text orbit-text--{{ size() }} orbit-text--{{ tone() }}">
+    <ng-container *ngTemplateOutlet="content" />
+  </p>
+}

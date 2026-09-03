@@ -1,0 +1,34 @@
+<ng-template #content><ng-content /></ng-template>
+
+@switch (level()) {
+  @case (1) {
+    <h1 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h1>
+  }
+  @case (2) {
+    <h2 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h2>
+  }
+  @case (3) {
+    <h3 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h3>
+  }
+  @case (4) {
+    <h4 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h4>
+  }
+  @case (5) {
+    <h5 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h5>
+  }
+  @case (6) {
+    <h6 class="orbit-heading orbit-heading--{{ visualSize }}">
+      <ng-container *ngTemplateOutlet="content" />
+    </h6>
+  }
+}

@@ -1,0 +1,17 @@
+.orbit-link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color var(--duration-fast) var(--easing-standard);
+
+  &--default {
+    color: var(--color-accent-blue);
+  }
+
+  &--muted {
+    color: var(--color-text-secondary);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+  }
+}

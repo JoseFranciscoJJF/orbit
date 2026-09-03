@@ -1,0 +1,8 @@
+<button
+  type="button"
+  [attr.aria-label]="ariaLabel()"
+  [disabled]="disabled()"
+  class="orbit-icon-button orbit-icon-button--{{ variant() }} orbit-icon-button--{{ size() }}"
+>
+  <ng-content />
+</button>

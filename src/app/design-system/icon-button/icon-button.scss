@@ -1,0 +1,57 @@
+.orbit-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+
+  ::ng-deep svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--color-text-primary);
+    background: var(--color-surface-1);
+  }
+
+  &--sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--font-size-sm);
+  }
+
+  &--md {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: var(--font-size-base);
+  }
+
+  &--lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: var(--font-size-lg);
+  }
+
+  &--primary {
+    background: var(--color-accent-blue);
+    color: var(--color-bg);
+  }
+
+  &--secondary {
+    background: var(--color-surface-2);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+  }
+}
