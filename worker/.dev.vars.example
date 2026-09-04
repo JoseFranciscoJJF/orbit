@@ -1,0 +1,3 @@
+# Copy this file to .dev.vars (gitignored) and fill in your NASA API key.
+# Register at https://api.nasa.gov — free, 1000 req/hour.
+NASA_API_KEY=your_nasa_api_key_here

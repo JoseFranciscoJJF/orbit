@@ -1,0 +1,9 @@
+name = "orbit-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# NASA_API_KEY must be set as a Wrangler secret in production:
+#   wrangler secret put NASA_API_KEY
+#
+# For local development, create worker/.dev.vars (gitignored):
+#   NASA_API_KEY=your_key_here
