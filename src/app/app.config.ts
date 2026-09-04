@@ -8,10 +8,14 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { GlobalErrorHandler } from './core/error-handling/global-error-handler';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco } from '@jsverse/transloco';
 import { environment } from '../environments/environment';
+import { ASTRONOMY_REPOSITORY } from './features/astronomy/domain/astronomy.repository';
+import { NasaAstronomyRepository } from './features/astronomy/infrastructure/nasa-astronomy.repository';
+import { NEO_REPOSITORY } from './features/near-earth-objects/domain/neo.repository';
+import { NasaNeoRepository } from './features/near-earth-objects/infrastructure/nasa-neo.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,7 +23,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(),
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
-    provideHttpClient(),
+    provideHttpClient(withFetch()),
+    { provide: ASTRONOMY_REPOSITORY, useClass: NasaAstronomyRepository },
+    { provide: NEO_REPOSITORY, useClass: NasaNeoRepository },
     provideTransloco({
       config: {
         availableLangs: [...environment.supportedLocales],
