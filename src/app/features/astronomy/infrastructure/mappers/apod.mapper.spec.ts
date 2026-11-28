@@ -1,4 +1,4 @@
-import { mapApodToObservation } from './apod.mapper';
+import { mapApodToObservation, sanitizeExplanation } from './apod.mapper';
 import { ApodResponseDto } from '../dto/apod-response.dto';
 
 const imageDto: ApodResponseDto = {
@@ -48,5 +48,29 @@ describe('mapApodToObservation — scientific regression suite (BR-095)', () => 
   it('provider is always NASA', () => {
     const obs = mapApodToObservation(imageDto);
     expect(obs.source.provider).toBe('NASA');
+  });
+
+  // FR-005 — reproduces the exact degraded payload caught live during the UI/UX audit
+  // (spec.md "Audit method & evidence", 2026-11-26).
+  it('strips NASA\'s trailing "Tomorrow\'s picture" boilerplate and stray tabs (FR-005)', () => {
+    const raw =
+      "Is this eye in the sky looking back at you?Tomorrow's picture: what's next?\t\t\t\t\t\t";
+    expect(sanitizeExplanation(raw)).toBe(
+      'Is this eye in the sky looking back at you?',
+    );
+  });
+
+  it('leaves explanation untouched when no boilerplate is present', () => {
+    expect(sanitizeExplanation(imageDto.explanation)).toBe(imageDto.explanation);
+  });
+
+  // Reproduces the exact migration-period announcement caught live while migrating the
+  // Worker's APOD provider adapter off the retired api.nasa.gov endpoint (2026-11-28).
+  it('strips the mid-sentence "APOD site is moving" migration announcement', () => {
+    const raw =
+      "Animals and people resume their lives, only briefly disturbed by the chance alignment of our Sun and Moon. APOD's main NASA site is moving : From apod.nasa.gov to science.nasa.gov/apod Tomorrow's picture: aloha";
+    expect(sanitizeExplanation(raw)).toBe(
+      'Animals and people resume their lives, only briefly disturbed by the chance alignment of our Sun and Moon.',
+    );
   });
 });

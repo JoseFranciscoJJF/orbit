@@ -1,10 +1,87 @@
 {
+  "search": {
+    "page.title": "ORBIT — Pesquisar",
+    "page.description": "Explore a astronomia e os objetos próximos da Terra por data.",
+    "heading": "Explorar por data",
+    "label": "Data",
+    "submit": "Explorar",
+    "astronomy.heading": "Fotografia astronómica",
+    "astronomy.body": "Imagem ou vídeo da NASA publicada neste dia.",
+    "astronomy.action": "Ver observação →",
+    "neo.heading": "Objetos próximos da Terra",
+    "neo.body": "Asteroides e cometas próximos da Terra durante esta semana.",
+    "neo.action": "Ver objetos →",
+    "empty.body": "Selecione uma data para explorar a astronomia e os objetos próximos da Terra nesse período."
+  },
+  "about": {
+    "page.title": "ORBIT — Sobre",
+    "page.description": "O que é o ORBIT, de onde vêm os dados e quem o construiu.",
+    "orbit.heading": "O que é o ORBIT",
+    "orbit.tagline": "Não é uma barreira. É um ponto de vista.",
+    "orbit.mission": "O problema não era a falta de informação sobre o espaço — existe em abundância. O problema era a distância entre possuir dados científicos e proporcionar uma experiência humana com eles. O ORBIT nasceu nessa lacuna.",
+    "orbit.intention": "Vir pela curiosidade, permanecer pela beleza, continuar pela descoberta.",
+    "orbit.principle": "A realidade já é suficientemente extraordinária. O produto não precisa inventar uma fantasia para tornar o universo interessante.",
+    "data.heading": "Dados",
+    "data.body": "Toda a informação científica apresentada pelo ORBIT provém de fontes primárias da NASA — não é alterada, interpretada nem sintetizada além do que a fonte disponibiliza. A ciência fala por si; o ORBIT dá-lhe contexto e forma.",
+    "data.sources.apod": "Astronomy Picture of the Day (APOD)",
+    "data.sources.neo": "Near Earth Object Web Service (NeoWs)",
+    "creator.heading": "Quem construiu",
+    "creator.role": "Full Stack Developer",
+    "creator.reflection": "O universo é curioso porque representa, a nível científico, de onde viemos e para onde vamos — estrelas a morrer, sistemas a formar-se, o cosmos a transformar-se em algo novo. Mas visualmente é tão calmo, tão parado. Como se muita coisa se movesse com pouco movimento.",
+    "creator.links.linkedin": "LinkedIn",
+    "creator.links.github": "GitHub"
+  },
   "nav": {
     "astronomy": "Astronomia",
     "neo": "Objetos Próximos da Terra",
+    "search": "Pesquisar",
     "about": "Sobre"
+  },
+  "lang-switcher": {
+    "aria": "Mudar idioma",
+    "pt.aria": "Português",
+    "en.aria": "English"
   },
   "footer": {
     "credit": "Dados científicos cortesia da NASA."
+  },
+  "common": {
+    "retry": "Tentar novamente",
+    "loading": "A carregar…"
+  },
+  "astronomy": {
+    "page.title.default": "ORBIT — Astronomia",
+    "page.description.default": "Fotografia astronómica do dia pela NASA — descubra o universo através dos olhos da ciência.",
+    "date-navigator.prev": "← Anterior",
+    "date-navigator.next": "Seguinte →",
+    "date-navigator.prev.aria": "Observação anterior",
+    "date-navigator.next.aria": "Próxima observação",
+    "empty.title": "Sem observação para esta data",
+    "empty.body": "A NASA não publicou uma imagem astronómica para este dia.",
+    "error.title": "Não foi possível carregar a observação"
+  },
+  "neo": {
+    "page.title.default": "ORBIT — Objetos Próximos da Terra",
+    "page.description.default": "Asteroides e cometas próximos da Terra rastreados pela NASA — distâncias, tamanhos e avaliação de risco científica.",
+    "hazard.potentially-hazardous": "Potencialmente Perigoso",
+    "hazard.explanation": "Classificação científica da NASA para objetos cujo tamanho e órbita podem representar risco futuro. Não implica impacto iminente.",
+    "hazard.sentry": "Sentry",
+    "hazard.sentry-explanation": "Objeto sob monitorização contínua pelo sistema de avaliação de impacto da NASA (Sentry).",
+    "week-nav.prev": "← Semana anterior",
+    "week-nav.next": "Próxima semana →",
+    "week-nav.prev.aria": "Semana anterior",
+    "week-nav.next.aria": "Próxima semana",
+    "week-nav.aria": "Navegar entre semanas",
+    "card.closest-approach": "Aproximação",
+    "card.miss-distance": "Distância",
+    "card.velocity": "Velocidade",
+    "card.diameter": "Diâmetro est.",
+    "empty.title": "Nenhum objeto neste período",
+    "empty.body": "Não foram encontrados asteroides ou cometas com aproximação à Terra neste intervalo de datas.",
+    "error.title": "Não foi possível carregar os objetos"
+  },
+  "fallback": {
+    "low-quality.caption": "Imagem do arquivo ORBIT — o visual original não está disponível com qualidade suficiente para esta data.",
+    "provider-error.caption": "Imagem do arquivo ORBIT — não foi possível obter o visual real neste momento."
   }
 }

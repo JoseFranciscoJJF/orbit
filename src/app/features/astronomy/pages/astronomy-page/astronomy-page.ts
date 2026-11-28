@@ -1,0 +1,160 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  resource,
+} from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { map } from 'rxjs';
+import { CalendarDate } from '../../../../shared/domain/calendar-date';
+import { GetTodayAstronomicalObservation } from '../../application/get-today-astronomical-observation';
+import { GetAstronomicalObservationByDate } from '../../application/get-astronomical-observation-by-date';
+import { ObservationDetail } from '../../ui/observation-detail/observation-detail';
+import { DateNavigator } from '../../ui/date-navigator/date-navigator';
+import { Container } from '../../../../shared/ui/container/container';
+import { Stack } from '../../../../shared/ui/stack/stack';
+import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
+import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
+import { ErrorState } from '../../../../shared/ui/error-state/error-state';
+import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-image';
+
+@Component({
+  selector: 'orbit-astronomy-page',
+  standalone: true,
+  imports: [
+    ObservationDetail,
+    DateNavigator,
+    Container,
+    Stack,
+    Skeleton,
+    EmptyState,
+    ErrorState,
+    FallbackImage,
+    TranslocoPipe,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <orbit-container size="wide">
+      <orbit-stack gap="var(--space-6)">
+        <orbit-date-navigator
+          [date]="currentDate()"
+          [maxDate]="today"
+          (navigate)="onNavigate($event)"
+        />
+
+        @if (observation.isLoading()) {
+          <orbit-stack gap="var(--space-4)">
+            <orbit-skeleton height="1.5rem" width="12rem" />
+            <orbit-skeleton height="2.5rem" width="80%" />
+            <orbit-skeleton height="480px" [radius]="'var(--radius-md)'" />
+            <orbit-stack gap="var(--space-2)">
+              <orbit-skeleton height="1rem" />
+              <orbit-skeleton height="1rem" />
+              <orbit-skeleton height="1rem" width="70%" />
+            </orbit-stack>
+          </orbit-stack>
+        } @else if (observation.error()) {
+          <orbit-stack gap="var(--space-3)">
+            <orbit-fallback-image reason="provider-error" />
+            <orbit-error-state
+              [compact]="true"
+              [title]="'astronomy.error.title' | transloco"
+              [retryLabel]="'common.retry' | transloco"
+              [message]="errorMessage()"
+              (retry)="observation.reload()"
+            />
+          </orbit-stack>
+        } @else if (!observation.value()) {
+          <orbit-empty-state
+            [title]="'astronomy.empty.title' | transloco"
+            [body]="'astronomy.empty.body' | transloco"
+          />
+        } @else {
+          <orbit-observation-detail [obs]="observation.value()!" />
+        }
+      </orbit-stack>
+    </orbit-container>
+  `,
+})
+export class AstronomyPage {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
+  private readonly transloco = inject(TranslocoService);
+  private readonly getToday = inject(GetTodayAstronomicalObservation);
+  private readonly getByDate = inject(GetAstronomicalObservationByDate);
+
+  protected readonly today = CalendarDate.today();
+
+  private readonly dateParam = toSignal(
+    this.route.paramMap.pipe(map((p) => p.get('date'))),
+    { initialValue: null },
+  );
+
+  protected readonly currentDate = computed(() => {
+    const raw = this.dateParam();
+    if (!raw) return this.today;
+    try {
+      return CalendarDate.fromString(raw);
+    } catch {
+      return this.today;
+    }
+  });
+
+  protected readonly observation = resource({
+    params: () => this.currentDate().value,
+    loader: ({ params }) => {
+      const date = CalendarDate.fromString(params);
+      if (date.value === this.today.value) {
+        return this.getToday.execute();
+      }
+      return this.getByDate.execute(date);
+    },
+  });
+
+  protected readonly errorMessage = computed(() => {
+    const err = this.observation.error();
+    if (!err) return undefined;
+    if (err instanceof Error) return err.message;
+    return undefined;
+  });
+
+  constructor() {
+    effect(() => {
+      if (this.observation.isLoading()) return;
+
+      // .value() throws ResourceValueError when resource is in error state
+      const obs = this.observation.error() ? undefined : this.observation.value();
+
+      if (obs) {
+        const title = `ORBIT — ${obs.title}`;
+        const description = obs.explanation.slice(0, 160);
+        this.titleService.setTitle(title);
+        this.metaService.updateTag({ name: 'description', content: description });
+        this.metaService.updateTag({ property: 'og:title', content: title });
+        this.metaService.updateTag({ property: 'og:description', content: description });
+        this.metaService.updateTag({ property: 'og:image', content: obs.media.url });
+        this.metaService.updateTag({ property: 'og:type', content: 'article' });
+      } else {
+        const defaultTitle = this.transloco.translate('astronomy.page.title.default');
+        const defaultDesc = this.transloco.translate('astronomy.page.description.default');
+        this.titleService.setTitle(defaultTitle);
+        this.metaService.updateTag({ name: 'description', content: defaultDesc });
+      }
+    });
+  }
+
+  protected onNavigate(date: CalendarDate): void {
+    if (date.value === this.today.value) {
+      this.router.navigate(['/astronomy']);
+    } else {
+      this.router.navigate(['/astronomy', date.value]);
+    }
+  }
+}

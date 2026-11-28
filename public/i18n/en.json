@@ -1,10 +1,87 @@
 {
+  "search": {
+    "page.title": "ORBIT — Search",
+    "page.description": "Explore astronomy and near-Earth objects by date.",
+    "heading": "Explore by date",
+    "label": "Date",
+    "submit": "Explore",
+    "astronomy.heading": "Astronomical observation",
+    "astronomy.body": "NASA image or video published on this day.",
+    "astronomy.action": "View observation →",
+    "neo.heading": "Near-Earth Objects",
+    "neo.body": "Asteroids and comets near Earth during this week.",
+    "neo.action": "View objects →",
+    "empty.body": "Select a date to explore astronomy and near-Earth objects for that period."
+  },
+  "about": {
+    "page.title": "ORBIT — About",
+    "page.description": "What ORBIT is, where the data comes from, and who built it.",
+    "orbit.heading": "What is ORBIT",
+    "orbit.tagline": "Not a barrier. A point of view.",
+    "orbit.mission": "The problem wasn't a lack of information about space — there is plenty of it. The problem was the distance between having scientific data and providing a human experience with it. ORBIT was born in that gap.",
+    "orbit.intention": "Come for curiosity, stay for beauty, continue for discovery.",
+    "orbit.principle": "Reality is already extraordinary enough. The product doesn't need to invent a fantasy to make the universe interesting.",
+    "data.heading": "Data",
+    "data.body": "All scientific data presented by ORBIT comes from primary NASA sources — it is not altered, interpreted, or synthesised beyond what the source provides. Science speaks for itself; ORBIT gives it context and form.",
+    "data.sources.apod": "Astronomy Picture of the Day (APOD)",
+    "data.sources.neo": "Near Earth Object Web Service (NeoWs)",
+    "creator.heading": "Who built it",
+    "creator.role": "Full Stack Developer",
+    "creator.reflection": "The universe is curious because scientifically it represents where we came from and where we're going — stars dying, systems forming, the cosmos transforming into something new. But visually it is so calm, so still. As if so much moves with so little movement.",
+    "creator.links.linkedin": "LinkedIn",
+    "creator.links.github": "GitHub"
+  },
   "nav": {
     "astronomy": "Astronomy",
     "neo": "Near-Earth Objects",
+    "search": "Search",
     "about": "About"
+  },
+  "lang-switcher": {
+    "aria": "Switch language",
+    "pt.aria": "Português",
+    "en.aria": "English"
   },
   "footer": {
     "credit": "Scientific data courtesy of NASA."
+  },
+  "common": {
+    "retry": "Try again",
+    "loading": "Loading…"
+  },
+  "astronomy": {
+    "page.title.default": "ORBIT — Astronomy",
+    "page.description.default": "NASA's Astronomy Picture of the Day — discover the universe through the eyes of science.",
+    "date-navigator.prev": "← Previous",
+    "date-navigator.next": "Next →",
+    "date-navigator.prev.aria": "Previous observation",
+    "date-navigator.next.aria": "Next observation",
+    "empty.title": "No observation for this date",
+    "empty.body": "NASA did not publish an astronomical image for this day.",
+    "error.title": "Could not load observation"
+  },
+  "neo": {
+    "page.title.default": "ORBIT — Near-Earth Objects",
+    "page.description.default": "Asteroids and comets near Earth tracked by NASA — distances, sizes, and scientific risk assessment.",
+    "hazard.potentially-hazardous": "Potentially Hazardous",
+    "hazard.explanation": "NASA's scientific classification for objects whose size and orbit may pose a future risk. Does not imply imminent impact.",
+    "hazard.sentry": "Sentry",
+    "hazard.sentry-explanation": "Object under continuous monitoring by NASA's impact assessment system (Sentry).",
+    "week-nav.prev": "← Previous week",
+    "week-nav.next": "Next week →",
+    "week-nav.prev.aria": "Previous week",
+    "week-nav.next.aria": "Next week",
+    "week-nav.aria": "Navigate between weeks",
+    "card.closest-approach": "Approach",
+    "card.miss-distance": "Distance",
+    "card.velocity": "Velocity",
+    "card.diameter": "Est. diameter",
+    "empty.title": "No objects in this period",
+    "empty.body": "No asteroids or comets with Earth close approaches were found in this date range.",
+    "error.title": "Could not load near-Earth objects"
+  },
+  "fallback": {
+    "low-quality.caption": "Image from the ORBIT archive — the original visual isn't available at sufficient quality for this date.",
+    "provider-error.caption": "Image from the ORBIT archive — we couldn't fetch the real visual right now."
   }
 }

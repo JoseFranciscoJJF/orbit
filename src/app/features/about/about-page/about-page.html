@@ -1,0 +1,49 @@
+<orbit-container size="wide">
+  <main class="orbit-about">
+
+    <section class="orbit-about__section">
+      <h1 class="orbit-about__heading">{{ 'about.orbit.heading' | transloco }}</h1>
+      <p class="orbit-about__tagline">{{ 'about.orbit.tagline' | transloco }}</p>
+      <p class="orbit-about__body">{{ 'about.orbit.mission' | transloco }}</p>
+      <blockquote class="orbit-about__quote">
+        {{ 'about.orbit.intention' | transloco }}
+      </blockquote>
+      <p class="orbit-about__principle">{{ 'about.orbit.principle' | transloco }}</p>
+    </section>
+
+    <section class="orbit-about__section">
+      <h2 class="orbit-about__subheading">{{ 'about.data.heading' | transloco }}</h2>
+      <p class="orbit-about__body">{{ 'about.data.body' | transloco }}</p>
+      <ul class="orbit-about__sources">
+        <li>{{ 'about.data.sources.apod' | transloco }}</li>
+        <li>{{ 'about.data.sources.neo' | transloco }}</li>
+      </ul>
+    </section>
+
+    <section class="orbit-about__section">
+      <h2 class="orbit-about__subheading">{{ 'about.creator.heading' | transloco }}</h2>
+      <p class="orbit-about__creator-name">José Francisco</p>
+      <p class="orbit-about__creator-role">{{ 'about.creator.role' | transloco }}</p>
+      <blockquote class="orbit-about__quote">
+        {{ 'about.creator.reflection' | transloco }}
+      </blockquote>
+      <div class="orbit-about__links">
+        <a
+          [href]="linkedInUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="orbit-about__link">
+          {{ 'about.creator.links.linkedin' | transloco }}
+        </a>
+        <a
+          [href]="gitHubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="orbit-about__link">
+          {{ 'about.creator.links.github' | transloco }}
+        </a>
+      </div>
+    </section>
+
+  </main>
+</orbit-container>

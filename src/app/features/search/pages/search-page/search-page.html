@@ -1,0 +1,55 @@
+<orbit-container size="wide">
+  <main class="orbit-search">
+
+    <h1 class="orbit-search__heading">{{ 'search.heading' | transloco }}</h1>
+
+    <form class="orbit-search__form" (submit)="$event.preventDefault(); onSearch(dateInput.value)">
+      <label class="orbit-search__label" for="orbit-search-date">
+        {{ 'search.label' | transloco }}
+      </label>
+      <div class="orbit-search__controls">
+        <input
+          #dateInput
+          id="orbit-search-date"
+          class="orbit-search__input"
+          type="date"
+          lang="pt"
+          [min]="minDate"
+          [max]="maxDate"
+          [value]="searchDate() ?? maxDate"
+          (change)="pendingDate.set(dateInput.value)"
+          required>
+        <button class="orbit-search__submit" type="submit">
+          {{ 'search.submit' | transloco }}
+        </button>
+      </div>
+      <p class="orbit-search__date-readout orbit-numeric">{{ pendingDateValue() | date: 'd MMMM yyyy' }}</p>
+    </form>
+
+    @if (searchDate()) {
+      <div class="orbit-search__results">
+
+        <a class="orbit-search__card"
+           [routerLink]="['/astronomy', searchDate()]">
+          <span class="orbit-search__card-domain">Astronomy</span>
+          <h2 class="orbit-search__card-heading">{{ 'search.astronomy.heading' | transloco }}</h2>
+          <p class="orbit-search__card-body">{{ 'search.astronomy.body' | transloco }}</p>
+          <span class="orbit-search__card-action">{{ 'search.astronomy.action' | transloco }}</span>
+        </a>
+
+        <a class="orbit-search__card"
+           routerLink="/near-earth-objects"
+           [queryParams]="{ start: weekStart()?.value }">
+          <span class="orbit-search__card-domain">NEO</span>
+          <h2 class="orbit-search__card-heading">{{ 'search.neo.heading' | transloco }}</h2>
+          <p class="orbit-search__card-body">{{ 'search.neo.body' | transloco }}</p>
+          <span class="orbit-search__card-action">{{ 'search.neo.action' | transloco }}</span>
+        </a>
+
+      </div>
+    } @else {
+      <p class="orbit-search__hint">{{ 'search.empty.body' | transloco }}</p>
+    }
+
+  </main>
+</orbit-container>

@@ -12,7 +12,7 @@
   // ---- Cor: texto ----
   --color-text-primary: #f2f4f8;
   --color-text-secondary: #a6adbe;
-  --color-text-tertiary: #6b7284;
+  --color-text-tertiary: #747b8d; // WCAG AA 4.5:1+ vs --color-bg AND --color-surface-1 (FR-009/T027b; was #6b7284 @ 4.19:1 on bg, 4.0:1 on surface-1)
 
   // ---- Cor: acentos luminosos (BR-093 — azul/verde/violeta como luz, uso controlado) ----
   --color-accent-blue: #5b8def;

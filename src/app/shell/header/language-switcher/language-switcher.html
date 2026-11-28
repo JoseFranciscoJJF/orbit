@@ -1,0 +1,20 @@
+<div class="orbit-lang-switcher"
+     role="group"
+     [attr.aria-label]="'lang-switcher.aria' | transloco">
+  <button
+    class="orbit-lang-switcher__btn"
+    [class.is-active]="langService.activeLang() === 'pt'"
+    [attr.aria-pressed]="langService.activeLang() === 'pt'"
+    [attr.aria-label]="'lang-switcher.pt.aria' | transloco"
+    (click)="langService.setLang('pt')">
+    PT
+  </button>
+  <button
+    class="orbit-lang-switcher__btn"
+    [class.is-active]="langService.activeLang() === 'en'"
+    [attr.aria-pressed]="langService.activeLang() === 'en'"
+    [attr.aria-label]="'lang-switcher.en.aria' | transloco"
+    (click)="langService.setLang('en')">
+    EN
+  </button>
+</div>

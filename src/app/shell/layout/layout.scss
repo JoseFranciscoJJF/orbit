@@ -6,5 +6,9 @@
 
 .orbit-layout__main {
   flex: 1;
-  padding: var(--space-5);
+  padding: var(--space-7) var(--space-6);
+
+  @media (max-width: 639px) {
+    padding: var(--space-5) var(--space-4);
+  }
 }
