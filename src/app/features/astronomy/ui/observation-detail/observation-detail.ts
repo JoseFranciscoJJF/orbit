@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AstronomicalObservation } from '../../domain/astronomical-observation';
 import { MediaViewer } from '../../../../shared/ui/media-viewer/media-viewer';
+import { TranslatableText } from '../../../../shared/ui/translatable-text/translatable-text';
 
 @Component({
   selector: 'orbit-observation-detail',
   standalone: true,
-  imports: [MediaViewer, DatePipe],
+  imports: [MediaViewer, DatePipe, TranslocoPipe, TranslatableText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article class="orbit-obs">
@@ -17,15 +19,22 @@ import { MediaViewer } from '../../../../shared/ui/media-viewer/media-viewer';
         <h1 class="orbit-obs__title">{{ obs().title }}</h1>
       </header>
 
-      <orbit-media-viewer
-        class="orbit-obs__media"
-        [type]="obs().media.type"
-        [url]="obs().media.url"
-        [hdUrl]="obs().media.hdUrl"
-        [alt]="obs().title"
-      />
+      <button
+        class="orbit-obs__media-trigger"
+        type="button"
+        (click)="imageClicked.emit()"
+        [attr.aria-label]="'astronomy.image.open-detail' | transloco"
+      >
+        <orbit-media-viewer
+          class="orbit-obs__media"
+          [type]="obs().media.type"
+          [url]="obs().media.url"
+          [hdUrl]="obs().media.hdUrl"
+          [alt]="obs().title"
+        />
+      </button>
 
-      <p class="orbit-obs__explanation">{{ obs().explanation }}</p>
+      <orbit-translatable-text class="orbit-obs__explanation" [text]="obs().explanation" />
 
       @if (obs().source.copyright) {
         <footer class="orbit-obs__provenance">
@@ -69,6 +78,21 @@ import { MediaViewer } from '../../../../shared/ui/media-viewer/media-viewer';
         }
       }
 
+      .orbit-obs__media-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-md);
+        background: transparent;
+        cursor: pointer;
+
+        &:focus-visible {
+          outline: 2px solid var(--color-focus-ring);
+          outline-offset: 2px;
+        }
+      }
+
       .orbit-obs__media {
         display: block;
       }
@@ -91,4 +115,5 @@ import { MediaViewer } from '../../../../shared/ui/media-viewer/media-viewer';
 })
 export class ObservationDetail {
   readonly obs = input.required<AstronomicalObservation>();
+  readonly imageClicked = output<void>();
 }

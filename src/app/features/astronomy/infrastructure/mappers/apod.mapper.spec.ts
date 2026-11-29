@@ -9,6 +9,7 @@ const imageDto: ApodResponseDto = {
   hdurl: 'https://apod.nasa.gov/apod/image/2608/eclipse_hd.jpg',
   media_type: 'image',
   copyright: 'Jane Photographer',
+  source_url: 'https://science.nasa.gov/apod/2026/08/12/eclipse',
 };
 
 const videoDto: ApodResponseDto = {
@@ -17,6 +18,7 @@ const videoDto: ApodResponseDto = {
   explanation: 'Annual meteor shower seen from dark sky sites worldwide.',
   url: 'https://www.youtube.com/embed/abc123',
   media_type: 'video',
+  source_url: 'https://science.nasa.gov/apod/2026/08/10/perseids',
 };
 
 describe('mapApodToObservation — scientific regression suite (BR-095)', () => {
@@ -48,6 +50,13 @@ describe('mapApodToObservation — scientific regression suite (BR-095)', () => 
   it('provider is always NASA', () => {
     const obs = mapApodToObservation(imageDto);
     expect(obs.source.provider).toBe('NASA');
+  });
+
+  // FR-006 — the article permalink used to be discarded once hdurl was promoted into the
+  // media url; this confirms it now survives end-to-end for "View source/credit" to link to.
+  it('preserves the article permalink as source.sourceUrl (FR-006)', () => {
+    const obs = mapApodToObservation(imageDto);
+    expect(obs.source.sourceUrl).toBe('https://science.nasa.gov/apod/2026/08/12/eclipse');
   });
 
   // FR-005 — reproduces the exact degraded payload caught live during the UI/UX audit

@@ -3,6 +3,7 @@ import { ObservationDetail } from './observation-detail';
 import { AstronomicalObservation } from '../../domain/astronomical-observation';
 import { CalendarDate } from '../../../../shared/domain/calendar-date';
 import { Instant } from '../../../../shared/domain/instant';
+import { provideTranslocoTesting } from '../../../../../testing/provide-transloco-testing';
 
 function makeObs(overrides: Partial<Parameters<typeof AstronomicalObservation.create>[0]> = {}) {
   return AstronomicalObservation.create({
@@ -21,6 +22,7 @@ describe('ObservationDetail', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ObservationDetail],
+      providers: [provideTranslocoTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ObservationDetail);
@@ -60,5 +62,14 @@ describe('ObservationDetail', () => {
     fixture.detectChanges();
     const time: HTMLTimeElement = fixture.nativeElement.querySelector('time');
     expect(time?.getAttribute('dateTime')).toBe('2026-06-15');
+  });
+
+  it('emits imageClicked when the media trigger button is clicked (FR-001)', () => {
+    fixture.detectChanges();
+    let emitted = 0;
+    fixture.componentInstance.imageClicked.subscribe(() => emitted++);
+    const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('.orbit-obs__media-trigger');
+    trigger.click();
+    expect(emitted).toBe(1);
   });
 });

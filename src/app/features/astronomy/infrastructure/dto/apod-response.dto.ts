@@ -7,4 +7,5 @@ export interface ApodResponseDto {
   hdurl?: string;
   media_type: 'image' | 'video';
   copyright?: string;
+  source_url: string;
 }

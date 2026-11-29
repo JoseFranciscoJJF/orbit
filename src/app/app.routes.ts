@@ -38,6 +38,11 @@ export const routes: Routes = [
       import('./features/about/about-page/about-page').then((m) => m.AboutPage),
   },
   {
+    path: 'explore',
+    loadComponent: () =>
+      import('./features/explore/pages/explore-page/explore-page').then((m) => m.ExplorePage),
+  },
+  {
     path: '**',
     redirectTo: 'astronomy',
   },

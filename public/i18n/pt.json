@@ -8,6 +8,7 @@
     "astronomy.heading": "Fotografia astronómica",
     "astronomy.body": "Imagem ou vídeo da NASA publicada neste dia.",
     "astronomy.action": "Ver observação →",
+    "astronomy.open-detail": "Ver detalhe da imagem",
     "neo.heading": "Objetos próximos da Terra",
     "neo.body": "Asteroides e cometas próximos da Terra durante esta semana.",
     "neo.action": "Ver objetos →",
@@ -34,13 +35,17 @@
   "nav": {
     "astronomy": "Astronomia",
     "neo": "Objetos Próximos da Terra",
+    "explore": "Explorar",
     "search": "Pesquisar",
-    "about": "Sobre"
+    "about": "Sobre",
+    "toggle.open": "Abrir menu",
+    "toggle.close": "Fechar menu"
   },
   "lang-switcher": {
     "aria": "Mudar idioma",
     "pt.aria": "Português",
-    "en.aria": "English"
+    "en.aria": "English",
+    "es.aria": "Español"
   },
   "footer": {
     "credit": "Dados científicos cortesia da NASA."
@@ -58,7 +63,8 @@
     "date-navigator.next.aria": "Próxima observação",
     "empty.title": "Sem observação para esta data",
     "empty.body": "A NASA não publicou uma imagem astronómica para este dia.",
-    "error.title": "Não foi possível carregar a observação"
+    "error.title": "Não foi possível carregar a observação",
+    "image.open-detail": "Ver detalhe da imagem"
   },
   "neo": {
     "page.title.default": "ORBIT — Objetos Próximos da Terra",
@@ -83,5 +89,35 @@
   "fallback": {
     "low-quality.caption": "Imagem do arquivo ORBIT — o visual original não está disponível com qualidade suficiente para esta data.",
     "provider-error.caption": "Imagem do arquivo ORBIT — não foi possível obter o visual real neste momento."
+  },
+  "detail-drawer": {
+    "close": "Fechar",
+    "download": "Descarregar",
+    "view-source": "Ver fonte/crédito"
+  },
+  "translatable-text": {
+    "translate": "Traduzir",
+    "view-original": "Ver original (inglês)",
+    "disclosure": "Tradução automática — pode conter imprecisões",
+    "error": "Tradução indisponível neste momento"
+  },
+  "explore": {
+    "heading": "Explorar por tópico",
+    "page.title": "ORBIT — Explorar",
+    "page.description": "Explore imagens reais da NASA por tema — a Lua, Marte, o Sol, auroras e mais.",
+    "topic-picker.aria": "Escolher tópico",
+    "topic.moon": "Lua",
+    "topic.mars": "Marte",
+    "topic.sun": "Sol",
+    "topic.aurora": "Aurora boreal",
+    "topic.jupiter": "Júpiter",
+    "topic.venus": "Vénus",
+    "topic.milky-way": "Via Láctea",
+    "see-more": "Ver outras",
+    "end-of-results": "Sem mais imagens novas para este tópico, por agora.",
+    "empty.title": "Sem imagens para este tópico",
+    "empty.body": "Não foram encontradas imagens reais para este tópico neste momento.",
+    "error.title": "Não foi possível carregar imagens",
+    "tile.open-detail": "Ver detalhe da imagem"
   }
 }

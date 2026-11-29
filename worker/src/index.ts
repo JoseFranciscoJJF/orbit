@@ -1,9 +1,16 @@
 import { Env } from './env';
 import { handleApod } from './routes/apod';
 import { handleNeo } from './routes/neo';
+import { handleImages } from './routes/images';
+import { handleTranslate } from './routes/translate';
 import { corsHeaders } from './lib/cors';
 import { generateTraceId } from './lib/trace';
 import { errorResponse } from './lib/error';
+
+// Only /translate takes a request body (the text to translate) — every other route is a
+// read, GET-only. Gating per-route here keeps the rest of the Worker's GET-only contract
+// unchanged rather than loosening it globally.
+const POST_ONLY_ROUTES = new Set(['/translate']);
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -16,9 +23,10 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
-    if (request.method !== 'GET') {
+    const expectedMethod = POST_ONLY_ROUTES.has(pathname) ? 'POST' : 'GET';
+    if (request.method !== expectedMethod) {
       return withHeaders(
-        errorResponse(405, 'METHOD_NOT_ALLOWED', 'Method not allowed', 'Only GET is supported', traceId),
+        errorResponse(405, 'METHOD_NOT_ALLOWED', 'Method not allowed', `Only ${expectedMethod} is supported for this path`, traceId),
         { ...corsHeaders(origin), 'X-Request-ID': traceId },
       );
     }
@@ -29,6 +37,10 @@ export default {
         response = await handleApod(env, url, traceId);
       } else if (pathname.startsWith('/neo')) {
         response = await handleNeo(env, url, pathname, traceId);
+      } else if (pathname.startsWith('/images')) {
+        response = await handleImages(env, url, pathname, traceId);
+      } else if (pathname === '/translate') {
+        response = await handleTranslate(env, request, traceId);
       } else {
         response = errorResponse(404, 'NOT_FOUND', 'Not found', `Path ${pathname} not found`, traceId);
       }

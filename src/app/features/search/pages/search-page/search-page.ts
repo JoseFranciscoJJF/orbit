@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, resource, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
@@ -7,12 +7,17 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CalendarDate } from '../../../../shared/domain/calendar-date';
 import { Container } from '../../../../shared/ui/container/container';
+import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
+import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer';
+import { MediaDetail } from '../../../../shared/domain/media-detail';
+import { GetAstronomicalObservationByDate } from '../../../astronomy/application/get-astronomical-observation-by-date';
+import { observationToMediaDetail } from '../../../astronomy/ui/observation-detail/observation-to-media-detail';
 
 @Component({
   selector: 'orbit-search-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, Container, RouterLink, DatePipe],
+  imports: [TranslocoPipe, Container, RouterLink, DatePipe, Skeleton, DetailDrawer],
   templateUrl: './search-page.html',
   styleUrl: './search-page.scss',
 })
@@ -22,6 +27,7 @@ export class SearchPage {
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
   private readonly transloco = inject(TranslocoService);
+  private readonly getByDate = inject(GetAstronomicalObservationByDate);
 
   protected readonly minDate = '1995-06-16';
   protected readonly maxDate = CalendarDate.today().value;
@@ -57,6 +63,15 @@ export class SearchPage {
     return CalendarDate.fromString(raw).addDays(daysToMonday);
   });
 
+  // Real data for the Astronomy result (FR-014) — before this, Search rendered zero live
+  // data, just static link cards (found during /speckit-plan while reading the real code).
+  protected readonly observation = resource({
+    params: () => this.searchDate() ?? undefined,
+    loader: ({ params }) => this.getByDate.execute(CalendarDate.fromString(params)),
+  });
+
+  protected readonly openDetail = signal<MediaDetail | null>(null);
+
   constructor() {
     effect(() => {
       const title = this.transloco.translate('search.page.title');
@@ -71,5 +86,15 @@ export class SearchPage {
   protected onSearch(value: string): void {
     if (!value) return;
     this.router.navigate(['/search'], { queryParams: { q: value } });
+  }
+
+  protected onImageOpened(): void {
+    // .value() throws ResourceValueError when the resource is in error state — same guard
+    // already established project-wide (SESSION-009 finding).
+    if (this.observation.error()) return;
+    const obs = this.observation.value();
+    if (obs) {
+      this.openDetail.set(observationToMediaDetail(obs));
+    }
   }
 }

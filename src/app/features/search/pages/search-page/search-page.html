@@ -29,13 +29,34 @@
     @if (searchDate()) {
       <div class="orbit-search__results">
 
-        <a class="orbit-search__card"
-           [routerLink]="['/astronomy', searchDate()]">
-          <span class="orbit-search__card-domain">Astronomy</span>
-          <h2 class="orbit-search__card-heading">{{ 'search.astronomy.heading' | transloco }}</h2>
-          <p class="orbit-search__card-body">{{ 'search.astronomy.body' | transloco }}</p>
-          <span class="orbit-search__card-action">{{ 'search.astronomy.action' | transloco }}</span>
-        </a>
+        @if (observation.isLoading()) {
+          <div class="orbit-search__card orbit-search__card--image">
+            <orbit-skeleton height="160px" [radius]="'var(--radius-md)'" />
+          </div>
+        } @else if (!observation.error() && observation.value() && observation.value()!.media.type === 'image') {
+          <button
+            class="orbit-search__card orbit-search__card--image"
+            type="button"
+            (click)="onImageOpened()"
+            [attr.aria-label]="'search.astronomy.open-detail' | transloco"
+          >
+            <img
+              class="orbit-search__card-img"
+              [src]="observation.value()!.media.url"
+              [alt]="observation.value()!.title"
+              loading="lazy"
+            />
+            <span class="orbit-search__card-label">{{ 'search.astronomy.heading' | transloco }}</span>
+          </button>
+        } @else {
+          <a class="orbit-search__card"
+             [routerLink]="['/astronomy', searchDate()]">
+            <span class="orbit-search__card-domain">Astronomy</span>
+            <h2 class="orbit-search__card-heading">{{ 'search.astronomy.heading' | transloco }}</h2>
+            <p class="orbit-search__card-body">{{ 'search.astronomy.body' | transloco }}</p>
+            <span class="orbit-search__card-action">{{ 'search.astronomy.action' | transloco }}</span>
+          </a>
+        }
 
         <a class="orbit-search__card"
            routerLink="/near-earth-objects"
@@ -53,3 +74,5 @@
 
   </main>
 </orbit-container>
+
+<orbit-detail-drawer [content]="openDetail()" (closed)="openDetail.set(null)" />

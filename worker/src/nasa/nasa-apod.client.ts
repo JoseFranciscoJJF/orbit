@@ -8,6 +8,7 @@ export interface ApodDto {
   hdurl?: string;
   media_type: 'image' | 'video';
   copyright?: string;
+  source_url: string;
   service_version: string;
 }
 
@@ -67,6 +68,10 @@ function mapEntryToApodDto(entry: NasaApodEntry): ApodDto {
   // for images. No separate "standard vs HD" variant exists, so `hdurl` is left
   // undefined rather than fabricating a second tier that isn't real (never fabricate —
   // orbit-context.md §9).
+  //
+  // `entry.url` (the article permalink) used to be discarded once `hdurl` was promoted
+  // into `url` above — it's preserved here as `source_url` so credited images have a real
+  // page to link to for "View source/credit" (FR-006, found missing in /speckit-analyze).
   return {
     date: entry.date,
     title: entry.title,
@@ -75,6 +80,7 @@ function mapEntryToApodDto(entry: NasaApodEntry): ApodDto {
     hdurl: undefined,
     media_type: entry.media_type,
     copyright: entry.credit ? htmlToPlainText(entry.credit) : entry.copyright ? htmlToPlainText(entry.copyright) : undefined,
+    source_url: entry.url,
     service_version: 'v1',
   };
 }

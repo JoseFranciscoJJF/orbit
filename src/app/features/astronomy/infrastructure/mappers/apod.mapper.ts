@@ -34,6 +34,7 @@ export function mapApodToObservation(dto: ApodResponseDto): AstronomicalObservat
       provider: 'NASA',
       retrievedAt: Instant.now(),
       copyright: dto.copyright,
+      sourceUrl: dto.source_url,
     },
   });
 }

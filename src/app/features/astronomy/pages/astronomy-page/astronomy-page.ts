@@ -5,6 +5,7 @@ import {
   effect,
   inject,
   resource,
+  signal,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,9 +13,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
 import { CalendarDate } from '../../../../shared/domain/calendar-date';
+import { MediaDetail } from '../../../../shared/domain/media-detail';
 import { GetTodayAstronomicalObservation } from '../../application/get-today-astronomical-observation';
 import { GetAstronomicalObservationByDate } from '../../application/get-astronomical-observation-by-date';
 import { ObservationDetail } from '../../ui/observation-detail/observation-detail';
+import { observationToMediaDetail } from '../../ui/observation-detail/observation-to-media-detail';
 import { DateNavigator } from '../../ui/date-navigator/date-navigator';
 import { Container } from '../../../../shared/ui/container/container';
 import { Stack } from '../../../../shared/ui/stack/stack';
@@ -22,6 +25,7 @@ import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-image';
+import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer';
 
 @Component({
   selector: 'orbit-astronomy-page',
@@ -35,6 +39,7 @@ import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-ima
     EmptyState,
     ErrorState,
     FallbackImage,
+    DetailDrawer,
     TranslocoPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,10 +80,15 @@ import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-ima
             [body]="'astronomy.empty.body' | transloco"
           />
         } @else {
-          <orbit-observation-detail [obs]="observation.value()!" />
+          <orbit-observation-detail
+            [obs]="observation.value()!"
+            (imageClicked)="onImageClicked()"
+          />
         }
       </orbit-stack>
     </orbit-container>
+
+    <orbit-detail-drawer [content]="openDetail()" (closed)="openDetail.set(null)" />
   `,
 })
 export class AstronomyPage {
@@ -117,6 +127,21 @@ export class AstronomyPage {
       return this.getByDate.execute(date);
     },
   });
+
+  // No manual focus-return bookkeeping needed: native <dialog>.showModal()/close()
+  // save and restore focus to whatever triggered it automatically in a real browser
+  // (research.md §1) — this signal only needs to carry the content to show.
+  protected readonly openDetail = signal<MediaDetail | null>(null);
+
+  protected onImageClicked(): void {
+    // .value() throws ResourceValueError when the resource is in error state — same guard
+    // already established project-wide (SESSION-009 finding).
+    if (this.observation.error()) return;
+    const obs = this.observation.value();
+    if (obs) {
+      this.openDetail.set(observationToMediaDetail(obs));
+    }
+  }
 
   protected readonly errorMessage = computed(() => {
     const err = this.observation.error();

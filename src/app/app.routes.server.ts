@@ -25,6 +25,12 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
+    // CSR-only, deliberately — avoids an SSR request-amplification cost for a page whose
+    // entire value is a client-driven pool+shuffle interaction loop (research.md §7, BR-077/078).
+    path: 'explore',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },
