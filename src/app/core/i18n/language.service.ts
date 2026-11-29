@@ -2,9 +2,9 @@ import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
 
-export type Lang = 'pt' | 'en';
+export type Lang = 'pt' | 'en' | 'es';
 
-const VALID_LANGS = new Set<string>(['pt', 'en']);
+const VALID_LANGS = new Set<string>(['pt', 'en', 'es']);
 const STORAGE_KEY = 'orbit-lang';
 
 @Injectable({ providedIn: 'root' })

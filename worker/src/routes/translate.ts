@@ -1,0 +1,48 @@
+import { Env } from '../env';
+import { translateText } from '../nasa/azure-translator.client';
+import { errorResponse } from '../lib/error';
+
+// Target languages this app's own UI supports beyond English — the source language,
+// which is what NASA's own text always arrives in and is never itself a translation target.
+const SUPPORTED_TARGETS = new Set(['pt', 'es']);
+const MAX_TEXT_LENGTH = 4000; // Azure Translator's own per-request character cap
+
+export async function handleTranslate(
+  env: Env,
+  request: Request,
+  traceId: string,
+): Promise<Response> {
+  let payload: unknown;
+  try {
+    payload = await request.json();
+  } catch {
+    return errorResponse(400, 'INVALID_BODY', 'Invalid body', 'Request body must be JSON', traceId);
+  }
+
+  const { text, targetLang } = (payload ?? {}) as { text?: unknown; targetLang?: unknown };
+  if (typeof text !== 'string' || !text.trim()) {
+    return errorResponse(400, 'MISSING_TEXT', 'Missing text', 'A non-empty "text" field is required', traceId);
+  }
+  if (typeof targetLang !== 'string' || !SUPPORTED_TARGETS.has(targetLang)) {
+    return errorResponse(400, 'INVALID_TARGET_LANG', 'Invalid target language', `Unsupported targetLang: ${String(targetLang)}`, traceId);
+  }
+  if (text.length > MAX_TEXT_LENGTH) {
+    return errorResponse(400, 'TEXT_TOO_LONG', 'Text too long', `Text exceeds ${MAX_TEXT_LENGTH} characters`, traceId);
+  }
+
+  try {
+    const translatedText = await translateText(env, text, targetLang);
+    return new Response(JSON.stringify({ translatedText }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  } catch (err: unknown) {
+    const status = (err as { status?: number }).status;
+    if (status === 501) {
+      return errorResponse(501, 'TRANSLATION_NOT_CONFIGURED', 'Translation not configured', 'No translation provider key is configured for this environment', traceId);
+    }
+    if (status === 429) {
+      return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'Translation provider rate limit exceeded', traceId);
+    }
+    return errorResponse(503, 'PROVIDER_UNAVAILABLE', 'Provider unavailable', 'Translation is currently unavailable', traceId);
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "search": {
+    "page.title": "ORBIT — Buscar",
+    "page.description": "Explora la astronomía y los objetos cercanos a la Tierra por fecha.",
+    "heading": "Explorar por fecha",
+    "label": "Fecha",
+    "submit": "Explorar",
+    "astronomy.heading": "Fotografía astronómica",
+    "astronomy.body": "Imagen o vídeo de la NASA publicado este día.",
+    "astronomy.action": "Ver observación →",
+    "astronomy.open-detail": "Ver detalle de la imagen",
+    "neo.heading": "Objetos cercanos a la Tierra",
+    "neo.body": "Asteroides y cometas cercanos a la Tierra durante esta semana.",
+    "neo.action": "Ver objetos →",
+    "empty.body": "Selecciona una fecha para explorar la astronomía y los objetos cercanos a la Tierra en ese período."
+  },
+  "about": {
+    "page.title": "ORBIT — Acerca de",
+    "page.description": "Qué es ORBIT, de dónde vienen los datos y quién lo construyó.",
+    "orbit.heading": "Qué es ORBIT",
+    "orbit.tagline": "No es una barrera. Es un punto de vista.",
+    "orbit.mission": "El problema no era la falta de información sobre el espacio — existe en abundancia. El problema era la distancia entre poseer datos científicos y ofrecer una experiencia humana con ellos. ORBIT nació en esa brecha.",
+    "orbit.intention": "Ven por curiosidad, quédate por la belleza, continúa por el descubrimiento.",
+    "orbit.principle": "La realidad ya es suficientemente extraordinaria. El producto no necesita inventar una fantasía para hacer que el universo sea interesante.",
+    "data.heading": "Datos",
+    "data.body": "Toda la información científica presentada por ORBIT proviene de fuentes primarias de la NASA — no se altera, interpreta ni sintetiza más allá de lo que la fuente proporciona. La ciencia habla por sí misma; ORBIT le da contexto y forma.",
+    "data.sources.apod": "Astronomy Picture of the Day (APOD)",
+    "data.sources.neo": "Near Earth Object Web Service (NeoWs)",
+    "creator.heading": "Quién lo construyó",
+    "creator.role": "Full Stack Developer",
+    "creator.reflection": "El universo es curioso porque representa, a nivel científico, de dónde venimos y hacia dónde vamos — estrellas muriendo, sistemas formándose, el cosmos transformándose en algo nuevo. Pero visualmente es tan calmo, tan quieto. Como si mucho se moviera con muy poco movimiento.",
+    "creator.links.linkedin": "LinkedIn",
+    "creator.links.github": "GitHub"
+  },
+  "nav": {
+    "astronomy": "Astronomía",
+    "neo": "Objetos Cercanos a la Tierra",
+    "explore": "Explorar",
+    "search": "Buscar",
+    "about": "Acerca de",
+    "toggle.open": "Abrir menú",
+    "toggle.close": "Cerrar menú"
+  },
+  "lang-switcher": {
+    "aria": "Cambiar idioma",
+    "pt.aria": "Português",
+    "en.aria": "English",
+    "es.aria": "Español"
+  },
+  "footer": {
+    "credit": "Datos científicos cortesía de la NASA."
+  },
+  "common": {
+    "retry": "Reintentar",
+    "loading": "Cargando…"
+  },
+  "astronomy": {
+    "page.title.default": "ORBIT — Astronomía",
+    "page.description.default": "Fotografía astronómica del día por la NASA — descubre el universo a través de los ojos de la ciencia.",
+    "date-navigator.prev": "← Anterior",
+    "date-navigator.next": "Siguiente →",
+    "date-navigator.prev.aria": "Observación anterior",
+    "date-navigator.next.aria": "Siguiente observación",
+    "empty.title": "Sin observación para esta fecha",
+    "empty.body": "La NASA no publicó una imagen astronómica para este día.",
+    "error.title": "No se pudo cargar la observación",
+    "image.open-detail": "Ver detalle de la imagen"
+  },
+  "neo": {
+    "page.title.default": "ORBIT — Objetos Cercanos a la Tierra",
+    "page.description.default": "Asteroides y cometas cercanos a la Tierra rastreados por la NASA — distancias, tamaños y evaluación científica de riesgo.",
+    "hazard.potentially-hazardous": "Potencialmente Peligroso",
+    "hazard.explanation": "Clasificación científica de la NASA para objetos cuyo tamaño y órbita pueden representar un riesgo futuro. No implica un impacto inminente.",
+    "hazard.sentry": "Sentry",
+    "hazard.sentry-explanation": "Objeto bajo monitoreo continuo por el sistema de evaluación de impacto de la NASA (Sentry).",
+    "week-nav.prev": "← Semana anterior",
+    "week-nav.next": "Semana siguiente →",
+    "week-nav.prev.aria": "Semana anterior",
+    "week-nav.next.aria": "Semana siguiente",
+    "week-nav.aria": "Navegar entre semanas",
+    "card.closest-approach": "Aproximación",
+    "card.miss-distance": "Distancia",
+    "card.velocity": "Velocidad",
+    "card.diameter": "Diámetro est.",
+    "empty.title": "Ningún objeto en este período",
+    "empty.body": "No se encontraron asteroides o cometas con aproximación a la Tierra en este rango de fechas.",
+    "error.title": "No se pudieron cargar los objetos"
+  },
+  "fallback": {
+    "low-quality.caption": "Imagen del archivo ORBIT — el visual original no está disponible con calidad suficiente para esta fecha.",
+    "provider-error.caption": "Imagen del archivo ORBIT — no fue posible obtener el visual real en este momento."
+  },
+  "detail-drawer": {
+    "close": "Cerrar",
+    "download": "Descargar",
+    "view-source": "Ver fuente/crédito"
+  },
+  "translatable-text": {
+    "translate": "Traducir",
+    "view-original": "Ver original (inglés)",
+    "disclosure": "Traducción automática — puede contener imprecisiones",
+    "error": "Traducción no disponible en este momento"
+  },
+  "explore": {
+    "heading": "Explorar por tema",
+    "page.title": "ORBIT — Explorar",
+    "page.description": "Explora imágenes reales de la NASA por tema — la Luna, Marte, el Sol, auroras y más.",
+    "topic-picker.aria": "Elegir tema",
+    "topic.moon": "Luna",
+    "topic.mars": "Marte",
+    "topic.sun": "Sol",
+    "topic.aurora": "Aurora boreal",
+    "topic.jupiter": "Júpiter",
+    "topic.venus": "Venus",
+    "topic.milky-way": "Vía Láctea",
+    "see-more": "Ver otras",
+    "end-of-results": "No hay más imágenes nuevas para este tema por ahora.",
+    "empty.title": "Sin imágenes para este tema",
+    "empty.body": "No se encontraron imágenes reales para este tema en este momento.",
+    "error.title": "No se pudieron cargar las imágenes",
+    "tile.open-detail": "Ver detalle de la imagen"
+  }
+}

@@ -1,3 +1,12 @@
 # Copy this file to .dev.vars (gitignored) and fill in your NASA API key.
 # Register at https://api.nasa.gov — free, 1000 req/hour.
 NASA_API_KEY=your_nasa_api_key_here
+
+# Optional — powers the opt-in "Translate" button on NASA's English explanation text.
+# Without these, /translate returns 501 TRANSLATION_NOT_CONFIGURED and the UI falls back
+# to showing the original English text with a disclosure, never breaking.
+# Register a free Azure Translator resource (F0 tier: 2,000,000 chars/month, no expiry) at
+# https://portal.azure.com — search "Translator", create resource, copy Key + Region from
+# "Keys and Endpoint".
+AZURE_TRANSLATOR_KEY=your_azure_translator_key_here
+AZURE_TRANSLATOR_REGION=your_azure_resource_region_here

@@ -3,43 +3,64 @@
 :host {
   flex: 1 1 auto;
   min-width: 0;
-  display: block;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.orbit-navigation__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  // Must outrank .orbit-navigation__backdrop (fixed, inset:0) — otherwise the backdrop
+  // covers this button while the menu is open and the toggle becomes unclickable to
+  // close it (found live via Playwright, 2026-11-29: click on the toggle timed out,
+  // "backdrop intercepts pointer events").
+  position: relative;
+  z-index: var(--z-sticky);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+
+  svg {
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  &:hover {
+    color: var(--color-text-primary);
+    background: var(--color-surface-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  @media (max-width: (tokens.$breakpoint-sm - 1)) {
+    display: flex;
+  }
 }
 
 .orbit-navigation {
   display: flex;
+  align-items: center;
   gap: var(--space-5);
-  position: relative;
-  min-width: 0;
-
-  @media (max-width: (tokens.$breakpoint-sm - 1)) {
-    gap: var(--space-5);
-    padding: 0 var(--space-4) var(--space-2);
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  &::after {
-    content: '';
-    position: sticky;
-    top: 0;
-    right: 0;
-    margin-left: calc(-1 * var(--space-6));
-    width: var(--space-6);
-    flex-shrink: 0;
-    background: linear-gradient(to right, transparent, var(--color-bg) 85%);
-    pointer-events: none;
-
-    @media (min-width: tokens.$breakpoint-sm) {
-      display: none;
-    }
-  }
 
   a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--color-text-secondary);
     text-decoration: none;
     font-size: var(--font-size-sm);
@@ -51,7 +72,8 @@
     border-bottom: 2px solid transparent;
     transition:
       color var(--duration-fast) var(--easing-standard),
-      border-color var(--duration-fast) var(--easing-standard);
+      border-color var(--duration-fast) var(--easing-standard),
+      background var(--duration-fast) var(--easing-standard);
 
     &:hover {
       color: var(--color-text-primary);
@@ -60,6 +82,91 @@
     &.is-active {
       color: var(--color-accent-blue);
       border-bottom-color: var(--color-accent-blue);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: none;
+  }
+
+  // Mobile: a hamburger-triggered dropdown panel, not horizontal scroll — found live
+  // (2026-11-29) that scroll + a 5th nav item + the language switcher sharing one row no
+  // longer fit: "Explorar" visually faded into the scroll-affordance gradient mid-word.
+  // Redesigned again same day after "feels amateur" feedback — frosted-glass panel
+  // (matches the header's own blur treatment), icons, and an actual entrance transition
+  // instead of an instant display-toggle snap.
+  @media (max-width: (tokens.$breakpoint-sm - 1)) {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-3));
+    right: 0;
+    min-width: 230px;
+    width: max-content;
+    max-width: calc(100vw - var(--space-8));
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.35),
+      0 2px 8px rgba(0, 0, 0, 0.25);
+    z-index: var(--z-sticky);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--easing-decelerate),
+      transform var(--duration-base) var(--easing-decelerate),
+      visibility var(--duration-base) step-end;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      transition:
+        opacity var(--duration-base) var(--easing-decelerate),
+        transform var(--duration-base) var(--easing-decelerate),
+        visibility var(--duration-base) step-start;
+    }
+
+    a {
+      padding: var(--space-3) var(--space-4);
+      border-bottom: none;
+      border-radius: var(--radius-sm);
+
+      &.is-active {
+        background: color-mix(in srgb, var(--color-accent-blue) 12%, transparent);
+      }
+    }
+
+    &__icon {
+      display: block;
+      color: var(--color-text-tertiary);
+    }
+
+    a.is-active &__icon {
+      color: var(--color-accent-blue);
+    }
+  }
+}
+
+.orbit-navigation__backdrop {
+  display: none;
+
+  @media (max-width: (tokens.$breakpoint-sm - 1)) {
+    &.is-open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      z-index: calc(var(--z-sticky) - 1);
     }
   }
 }

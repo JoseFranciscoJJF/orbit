@@ -43,6 +43,12 @@ describe('LanguageService', () => {
     expect(service.activeLang()).toBe('pt');
   });
 
+  it('setLang accepts es (3rd supported language)', () => {
+    service.setLang('es');
+    expect(service.activeLang()).toBe('es');
+    expect(localStorage.getItem('orbit-lang')).toBe('es');
+  });
+
   it('setLang back to pt updates signal', () => {
     service.setLang('en');
     service.setLang('pt');

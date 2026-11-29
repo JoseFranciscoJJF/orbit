@@ -24,44 +24,44 @@ describe('LanguageSwitcher', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders two buttons', () => {
-    const btns = fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn');
-    expect(btns.length).toBe(2);
+  it('trigger shows the active language code, PT by default', () => {
+    const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('.orbit-lang-switcher__trigger');
+    expect(trigger.textContent).toContain('PT');
   });
 
-  it('PT button is active by default', () => {
-    const btns = fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn');
-    expect(btns[0].classList.contains('is-active')).toBe(true);
-    expect(btns[1].classList.contains('is-active')).toBe(false);
+  it('options list is closed by default', () => {
+    const list = fixture.nativeElement.querySelector('.orbit-lang-switcher__list');
+    expect(list.classList.contains('is-open')).toBe(false);
   });
 
-  it('clicking EN activates EN button', () => {
-    const btns = Array.from(fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn')) as HTMLButtonElement[];
-    btns[1].click();
+  it('clicking the trigger opens the list with all 3 supported languages', () => {
+    fixture.nativeElement.querySelector('.orbit-lang-switcher__trigger').click();
     fixture.detectChanges();
-    expect(btns[1].classList.contains('is-active')).toBe(true);
-    expect(btns[0].classList.contains('is-active')).toBe(false);
+    const list = fixture.nativeElement.querySelector('.orbit-lang-switcher__list');
+    const options = fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__option');
+    expect(list.classList.contains('is-open')).toBe(true);
+    expect(options.length).toBe(3);
   });
 
-  it('clicking EN sets activeLang to en', () => {
-    const btns = Array.from(fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn')) as HTMLButtonElement[];
-    btns[1].click();
-    expect(langService.activeLang()).toBe('en');
+  it('selecting an option sets the active language, updates the trigger, and closes the list', () => {
+    fixture.nativeElement.querySelector('.orbit-lang-switcher__trigger').click();
+    fixture.detectChanges();
+    const options = Array.from(fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__option')) as HTMLButtonElement[];
+    options[2].click(); // es, third in environment.supportedLocales order
+    fixture.detectChanges();
+
+    expect(langService.activeLang()).toBe('es');
+    expect(fixture.nativeElement.querySelector('.orbit-lang-switcher__trigger').textContent).toContain('ES');
+    expect(fixture.nativeElement.querySelector('.orbit-lang-switcher__list').classList.contains('is-open')).toBe(false);
   });
 
-  it('clicking PT after EN restores PT active state', () => {
+  it('the active language option is marked aria-selected', () => {
     langService.setLang('en');
     fixture.detectChanges();
-    const btns = Array.from(fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn')) as HTMLButtonElement[];
-    btns[0].click();
+    fixture.nativeElement.querySelector('.orbit-lang-switcher__trigger').click();
     fixture.detectChanges();
-    expect(btns[0].classList.contains('is-active')).toBe(true);
-    expect(langService.activeLang()).toBe('pt');
-  });
-
-  it('aria-pressed reflects active lang', () => {
-    const btns = fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__btn');
-    expect(btns[0].getAttribute('aria-pressed')).toBe('true');
-    expect(btns[1].getAttribute('aria-pressed')).toBe('false');
+    const options = Array.from(fixture.nativeElement.querySelectorAll('.orbit-lang-switcher__option')) as HTMLButtonElement[];
+    expect(options[1].getAttribute('aria-selected')).toBe('true');
+    expect(options[0].getAttribute('aria-selected')).toBe('false');
   });
 });
