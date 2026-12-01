@@ -8,13 +8,13 @@ import { CalendarDate } from '../../../../shared/domain/calendar-date';
   imports: [TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav class="orbit-date-nav" [attr.aria-label]="'astronomy.date-navigator.prev' | transloco">
+    <nav class="orbit-date-nav" [attr.aria-label]="'astronomy.date-navigator.aria' | transloco">
       <button
         class="orbit-date-nav__btn"
         type="button"
         [disabled]="isPrevDisabled()"
         (click)="onPrev()"
-        [attr.aria-label]="'astronomy.date-navigator.prev.aria' | transloco"
+        [attr.aria-label]="('astronomy.date-navigator.prev' | transloco) + ' — ' + ('astronomy.date-navigator.prev.aria' | transloco)"
       >
         {{ 'astronomy.date-navigator.prev' | transloco }}
       </button>
@@ -28,7 +28,7 @@ import { CalendarDate } from '../../../../shared/domain/calendar-date';
         type="button"
         [disabled]="isNextDisabled()"
         (click)="onNext()"
-        [attr.aria-label]="'astronomy.date-navigator.next.aria' | transloco"
+        [attr.aria-label]="('astronomy.date-navigator.next' | transloco) + ' — ' + ('astronomy.date-navigator.next.aria' | transloco)"
       >
         {{ 'astronomy.date-navigator.next' | transloco }}
       </button>

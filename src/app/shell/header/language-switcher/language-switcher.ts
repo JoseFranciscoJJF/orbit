@@ -15,7 +15,7 @@ import { environment } from '../../../../environments/environment';
         type="button"
         [attr.aria-expanded]="open()"
         aria-controls="orbit-lang-switcher-list"
-        [attr.aria-label]="'lang-switcher.aria' | transloco"
+        [attr.aria-label]="('lang-switcher.aria' | transloco) + ': ' + langService.activeLang().toUpperCase()"
         (click)="open.set(!open())"
       >
         {{ langService.activeLang().toUpperCase() }}
@@ -26,7 +26,7 @@ import { environment } from '../../../../environments/environment';
 
       <div class="orbit-lang-switcher__backdrop" [class.is-open]="open()" (click)="open.set(false)"></div>
 
-      <ul
+      <div
         id="orbit-lang-switcher-list"
         class="orbit-lang-switcher__list"
         [class.is-open]="open()"
@@ -34,20 +34,18 @@ import { environment } from '../../../../environments/environment';
         [attr.aria-label]="'lang-switcher.aria' | transloco"
       >
         @for (lang of langs; track lang) {
-          <li>
-            <button
-              type="button"
-              class="orbit-lang-switcher__option"
-              role="option"
-              [class.is-active]="langService.activeLang() === lang"
-              [attr.aria-selected]="langService.activeLang() === lang"
-              (click)="select(lang)"
-            >
-              {{ ('lang-switcher.' + lang + '.aria') | transloco }}
-            </button>
-          </li>
+          <button
+            type="button"
+            class="orbit-lang-switcher__option"
+            role="option"
+            [class.is-active]="langService.activeLang() === lang"
+            [attr.aria-selected]="langService.activeLang() === lang"
+            (click)="select(lang)"
+          >
+            {{ ('lang-switcher.' + lang + '.aria') | transloco }}
+          </button>
         }
-      </ul>
+      </div>
     </div>
   `,
   styles: [
@@ -139,10 +137,6 @@ import { environment } from '../../../../environments/environment';
           opacity: 1;
           transform: translateY(0) scale(1);
           pointer-events: auto;
-        }
-
-        li {
-          display: block;
         }
       }
 

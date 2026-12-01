@@ -63,6 +63,7 @@
   "astronomy": {
     "page.title.default": "ORBIT — Astronomy",
     "page.description.default": "NASA's Astronomy Picture of the Day — discover the universe through the eyes of science.",
+    "date-navigator.aria": "Navigate by date",
     "date-navigator.prev": "← Previous",
     "date-navigator.next": "Next →",
     "date-navigator.prev.aria": "Previous observation",

@@ -63,6 +63,7 @@
   "astronomy": {
     "page.title.default": "ORBIT — Astronomia",
     "page.description.default": "Fotografia astronómica do dia pela NASA — descubra o universo através dos olhos da ciência.",
+    "date-navigator.aria": "Navegar por data",
     "date-navigator.prev": "← Anterior",
     "date-navigator.next": "Seguinte →",
     "date-navigator.prev.aria": "Observação anterior",
