@@ -1,11 +1,14 @@
 import { Env } from '../env';
-import { translateText } from '../nasa/azure-translator.client';
+import { translateText } from '../nasa/mymemory-translator.client';
 import { errorResponse } from '../lib/error';
 
 // Target languages this app's own UI supports beyond English — the source language,
 // which is what NASA's own text always arrives in and is never itself a translation target.
 const SUPPORTED_TARGETS = new Set(['pt', 'es']);
-const MAX_TEXT_LENGTH = 4000; // Azure Translator's own per-request character cap
+// MyMemory's free daily quota is small (5,000-50,000 chars/day, research.md/plan.md §45) —
+// a tighter cap than Azure's own 4000-char limit protects that quota from a single
+// oversized request, not just from abuse. Real APOD explanations rarely exceed ~1500 chars.
+const MAX_TEXT_LENGTH = 2000;
 
 export async function handleTranslate(
   env: Env,
@@ -37,11 +40,8 @@ export async function handleTranslate(
     });
   } catch (err: unknown) {
     const status = (err as { status?: number }).status;
-    if (status === 501) {
-      return errorResponse(501, 'TRANSLATION_NOT_CONFIGURED', 'Translation not configured', 'No translation provider key is configured for this environment', traceId);
-    }
     if (status === 429) {
-      return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'Translation provider rate limit exceeded', traceId);
+      return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'Translation provider daily quota exceeded', traceId);
     }
     return errorResponse(503, 'PROVIDER_UNAVAILABLE', 'Provider unavailable', 'Translation is currently unavailable', traceId);
   }

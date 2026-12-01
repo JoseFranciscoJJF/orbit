@@ -1,3 +1,17 @@
 <footer class="orbit-footer">
-  <p>&copy; {{ currentYear }} ORBIT. {{ 'footer.credit' | transloco }}</p>
+  <p>
+    &copy; {{ currentYear }} ORBIT. {{ 'footer.credit' | transloco }}
+    <button class="orbit-footer__privacy-link" type="button" (click)="privacyOpen.set(true)">
+      {{ 'footer.privacy-link' | transloco }}
+    </button>
+  </p>
 </footer>
+
+<orbit-info-drawer
+  [open]="privacyOpen()"
+  [title]="'privacy.title' | transloco"
+  (closed)="privacyOpen.set(false)"
+>
+  <p>{{ 'privacy.body.intro' | transloco }}</p>
+  <p>{{ 'privacy.body.storage' | transloco }}</p>
+</orbit-info-drawer>

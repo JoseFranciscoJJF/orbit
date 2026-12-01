@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 // User-initiated translation of NASA's own English explanation text (ObservationDetail,
-// DetailDrawer) via the Worker's /translate route (Azure Translator). Never automatic.
+// DetailDrawer) via the Worker's /translate route (MyMemory Translated API — genuinely
+// free, no key, no card; replaced Azure Translator on 2026-11-30 after Azure's free tier
+// turned out to require a card on file). Never automatic.
 test.describe('Translatable text', () => {
   test('no Translate affordance shown in English (default source language)', async ({ page }) => {
     await page.goto('/astronomy/2026-09-03');
@@ -22,23 +24,47 @@ test.describe('Translatable text', () => {
     await expect(page.locator('.orbit-translatable-text__action')).toContainText('Traduzir');
   });
 
-  // Real live path — this dev environment genuinely has no Azure Translator key configured
-  // yet (confirmed: worker/.dev.vars has no AZURE_TRANSLATOR_KEY), so the Worker's own
-  // real 501 TRANSLATION_NOT_CONFIGURED response is exercised here without any mocking.
-  test('clicking Translate without a configured provider shows a compact error, original text stays readable', async ({ page }) => {
+  // Real live path — MyMemory needs zero configuration (no key, no card), so this is a
+  // genuine end-to-end translation against the real provider, no mocking at all.
+  test('clicking Translate performs a real translation (MyMemory needs no configuration), shows a disclosure, and can be reverted', async ({ page }) => {
+    await page.goto('/astronomy/2026-09-03');
+    await expect(page.locator('.orbit-obs__explanation')).toBeVisible({ timeout: 15000 });
+
+    const originalText = await page.locator('.orbit-translatable-text__content').textContent();
+    await page.locator('.orbit-translatable-text__action').click();
+
+    await expect(page.locator('.orbit-translatable-text__disclosure')).toBeVisible({ timeout: 15000 });
+    const translatedText = await page.locator('.orbit-translatable-text__content').textContent();
+    expect(translatedText).not.toBe(originalText);
+
+    await page.getByRole('button', { name: /original/i }).click();
+    await expect(page.locator('.orbit-translatable-text__content')).toHaveText(originalText ?? '');
+  });
+
+  // Mocked failure path — verifies the UI contract (compact error, original text stays
+  // readable) for a provider outage/quota-exceeded scenario, without waiting for the real
+  // daily quota to actually run out.
+  test('a provider failure shows a compact error, never blocking the original text', async ({ page }) => {
     await page.goto('/astronomy/2026-09-03');
     await expect(page.locator('.orbit-obs__explanation')).toBeVisible({ timeout: 15000 });
 
     const explanationText = await page.locator('.orbit-translatable-text__content').textContent();
-    await page.locator('.orbit-translatable-text__action').click();
+    await page.route('**/translate', (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: 'application/problem+json',
+        body: JSON.stringify({ code: 'PROVIDER_RATE_LIMITED', message: 'Translation provider daily quota exceeded' }),
+      }),
+    );
 
+    await page.locator('.orbit-translatable-text__action').click();
     await expect(page.locator('.orbit-translatable-text__status--error')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('.orbit-translatable-text__content')).toHaveText(explanationText ?? '');
   });
 
-  // Mocked success path — verifies the UI contract (disclosure shown, toggle back to
-  // original works) without depending on a real provider key being present.
-  test('a successful translation shows the translated text with a disclosure, and can be reverted', async ({ page }) => {
+  // Mocked success path — verifies the UI contract in isolation (disclosure shown, toggle
+  // back to original works) without depending on network/provider latency.
+  test('a mocked successful translation shows the translated text with a disclosure, and can be reverted', async ({ page }) => {
     await page.goto('/astronomy/2026-09-03');
     await expect(page.locator('.orbit-obs__explanation')).toBeVisible({ timeout: 15000 });
 

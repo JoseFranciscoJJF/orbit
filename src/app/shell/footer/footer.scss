@@ -10,6 +10,27 @@
     margin: 0;
   }
 
+  &__privacy-link {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-inline-start: var(--space-2);
+    color: var(--color-text-tertiary);
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-text-secondary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
   @media (max-width: 639px) {
     padding: var(--space-4);
   }

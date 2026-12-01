@@ -17,7 +17,7 @@
   "about": {
     "page.title": "ORBIT — Sobre",
     "page.description": "O que é o ORBIT, de onde vêm os dados e quem o construiu.",
-    "orbit.heading": "O que é o ORBIT",
+    "orbit.heading": "ORBIT",
     "orbit.tagline": "Não é uma barreira. É um ponto de vista.",
     "orbit.mission": "O problema não era a falta de informação sobre o espaço — existe em abundância. O problema era a distância entre possuir dados científicos e proporcionar uma experiência humana com eles. O ORBIT nasceu nessa lacuna.",
     "orbit.intention": "Vir pela curiosidade, permanecer pela beleza, continuar pela descoberta.",
@@ -48,7 +48,13 @@
     "es.aria": "Español"
   },
   "footer": {
-    "credit": "Dados científicos cortesia da NASA."
+    "credit": "Dados científicos cortesia da NASA.",
+    "privacy-link": "Privacidade"
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "body.intro": "O ORBIT não recolhe dados pessoais.",
+    "body.storage": "Guardamos apenas a sua preferência de idioma, no seu próprio navegador — nunca é partilhada."
   },
   "common": {
     "retry": "Tentar novamente",
