@@ -74,6 +74,7 @@
     "image.open-detail": "View image detail"
   },
   "neo": {
+    "heading": "Near-Earth Objects",
     "page.title.default": "ORBIT — Near-Earth Objects",
     "page.description.default": "Asteroids and comets near Earth tracked by NASA — distances, sizes, and scientific risk assessment.",
     "hazard.potentially-hazardous": "Potentially Hazardous",

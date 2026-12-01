@@ -42,6 +42,8 @@ import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-ima
     <orbit-container size="wide">
       <orbit-stack gap="var(--space-6)">
 
+        <h1 class="orbit-neo__heading">{{ 'neo.heading' | transloco }}</h1>
+
         <nav class="orbit-neo-week-nav" [attr.aria-label]="'neo.week-nav.aria' | transloco">
           <button
             class="orbit-neo-week-nav__btn"
@@ -108,6 +110,14 @@ import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-ima
   styles: [
     `
       @use 'tokens';
+
+      .orbit-neo__heading {
+        font-size: var(--font-size-2xl);
+        font-family: var(--font-family-serif);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-primary);
+        margin: 0;
+      }
 
       .orbit-neo-grid {
         display: grid;

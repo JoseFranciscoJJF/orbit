@@ -7,6 +7,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -96,6 +97,7 @@ export class AstronomyPage {
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
+  private readonly document = inject(DOCUMENT);
   private readonly transloco = inject(TranslocoService);
   private readonly getToday = inject(GetTodayAstronomicalObservation);
   private readonly getByDate = inject(GetAstronomicalObservationByDate);
@@ -151,6 +153,14 @@ export class AstronomyPage {
   });
 
   constructor() {
+    // `/astronomy` (no date) and `/astronomy/:date` render identical content when
+    // `:date` is today — duplicate content for search engines without this (BR-054–057,
+    // plan.md §... — never implemented until now). Canonical always points at the
+    // dated URL, whichever of the two the visitor actually landed on.
+    effect(() => {
+      this.setCanonicalUrl(`/astronomy/${this.currentDate().value}`);
+    });
+
     effect(() => {
       if (this.observation.isLoading()) return;
 
@@ -173,6 +183,16 @@ export class AstronomyPage {
         this.metaService.updateTag({ name: 'description', content: defaultDesc });
       }
     });
+  }
+
+  private setCanonicalUrl(path: string): void {
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', path);
   }
 
   protected onNavigate(date: CalendarDate): void {

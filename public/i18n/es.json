@@ -74,6 +74,7 @@
     "image.open-detail": "Ver detalle de la imagen"
   },
   "neo": {
+    "heading": "Objetos Cercanos a la Tierra",
     "page.title.default": "ORBIT — Objetos Cercanos a la Tierra",
     "page.description.default": "Asteroides y cometas cercanos a la Tierra rastreados por la NASA — distancias, tamaños y evaluación científica de riesgo.",
     "hazard.potentially-hazardous": "Potencialmente Peligroso",
