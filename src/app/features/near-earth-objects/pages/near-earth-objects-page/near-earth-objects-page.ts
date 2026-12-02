@@ -22,6 +22,7 @@ import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-image';
+import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
 
 @Component({
   selector: 'orbit-near-earth-objects-page',
@@ -182,6 +183,7 @@ export class NearEarthObjectsPage {
   private readonly metaService = inject(Meta);
   private readonly transloco = inject(TranslocoService);
   private readonly search = inject(SearchNearEarthObjects);
+  private readonly analytics = inject(ANALYTICS_PORT);
 
   protected readonly skeletons = [1, 2, 3, 4, 5];
 
@@ -245,6 +247,7 @@ export class NearEarthObjectsPage {
   }
 
   protected onNavigate(direction: -1 | 1): void {
+    this.analytics.track({ name: 'neo_week_viewed', direction: direction === -1 ? 'prev' : 'next' });
     const next = this.currentStart().addDays(direction * 7);
     this.router.navigate([], {
       relativeTo: this.route,

@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, effect, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, input, output, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MediaDetail } from '../../domain/media-detail';
 import { MediaViewer } from '../media-viewer/media-viewer';
 import { TranslatableText } from '../translatable-text/translatable-text';
+import { ANALYTICS_PORT } from '../../../core/analytics/analytics.port';
+import { DetailDrawerSource } from '../../../core/analytics/analytics-event';
 
 @Component({
   selector: 'orbit-detail-drawer',
@@ -53,6 +55,7 @@ import { TranslatableText } from '../translatable-text/translatable-text';
             download
             target="_blank"
             rel="noopener"
+            (click)="trackDownload()"
           >
             {{ 'detail-drawer.download' | transloco }}
           </a>
@@ -62,6 +65,7 @@ import { TranslatableText } from '../translatable-text/translatable-text';
             [href]="detail.credit.sourceUrl"
             target="_blank"
             rel="noopener noreferrer"
+            (click)="trackViewSource()"
           >
             {{ 'detail-drawer.view-source' | transloco }}
           </a>
@@ -199,9 +203,11 @@ import { TranslatableText } from '../translatable-text/translatable-text';
 })
 export class DetailDrawer {
   readonly content = input<MediaDetail | null>(null);
+  readonly source = input<DetailDrawerSource>('astronomy');
   readonly closed = output<void>();
 
   private readonly dialogEl = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly analytics = inject(ANALYTICS_PORT);
 
   constructor() {
     // Native <dialog>.showModal()/close() give focus-trap, Escape-to-close and
@@ -220,11 +226,20 @@ export class DetailDrawer {
           } else {
             dialog.setAttribute('open', '');
           }
+          this.analytics.track({ name: 'detail_drawer_opened', source: this.source() });
         }
       } else if (dialog.open) {
         this.closeNative(dialog);
       }
     });
+  }
+
+  protected trackDownload(): void {
+    this.analytics.track({ name: 'media_download_clicked', source: this.source() });
+  }
+
+  protected trackViewSource(): void {
+    this.analytics.track({ name: 'media_source_viewed', source: this.source() });
   }
 
   protected onBackdropClick(event: MouseEvent): void {

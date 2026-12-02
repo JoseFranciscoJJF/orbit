@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { TranslationService } from '../../../core/translation/translation.service';
+import { ANALYTICS_PORT } from '../../../core/analytics/analytics.port';
 
 type State = 'original' | 'loading' | 'translated' | 'error';
 
@@ -110,6 +111,7 @@ export class TranslatableText {
 
   private readonly languageService = inject(LanguageService);
   private readonly translationService = inject(TranslationService);
+  private readonly analytics = inject(ANALYTICS_PORT);
 
   protected readonly state = signal<State>('original');
   private readonly translatedText = signal<string | undefined>(undefined);
@@ -125,6 +127,7 @@ export class TranslatableText {
   protected async onTranslate(): Promise<void> {
     const target = this.languageService.activeLang();
     if (target === 'en') return;
+    this.analytics.track({ name: 'translation_requested', targetLang: target });
     this.state.set('loading');
     try {
       const translated = await this.translationService.translate(this.text(), target);

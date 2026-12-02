@@ -12,6 +12,7 @@ import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer'
 import { MediaDetail } from '../../../../shared/domain/media-detail';
 import { GetAstronomicalObservationByDate } from '../../../astronomy/application/get-astronomical-observation-by-date';
 import { observationToMediaDetail } from '../../../astronomy/ui/observation-detail/observation-to-media-detail';
+import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
 
 @Component({
   selector: 'orbit-search-page',
@@ -28,6 +29,7 @@ export class SearchPage {
   private readonly metaService = inject(Meta);
   private readonly transloco = inject(TranslocoService);
   private readonly getByDate = inject(GetAstronomicalObservationByDate);
+  private readonly analytics = inject(ANALYTICS_PORT);
 
   protected readonly minDate = '1995-06-16';
   protected readonly maxDate = CalendarDate.today().value;
@@ -85,6 +87,7 @@ export class SearchPage {
 
   protected onSearch(value: string): void {
     if (!value) return;
+    this.analytics.track({ name: 'search_performed' });
     this.router.navigate(['/search'], { queryParams: { q: value } });
   }
 

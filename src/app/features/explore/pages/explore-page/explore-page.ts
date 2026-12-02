@@ -16,6 +16,7 @@ import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer';
 import { MediaDetail } from '../../../../shared/domain/media-detail';
+import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
 
 const SLICE_SIZE = 12;
 
@@ -92,7 +93,7 @@ const SLICE_SIZE = 12;
       </orbit-stack>
     </orbit-container>
 
-    <orbit-detail-drawer [content]="openDetail()" (closed)="openDetail.set(null)" />
+    <orbit-detail-drawer [content]="openDetail()" source="explore" (closed)="openDetail.set(null)" />
   `,
   styles: [
     `
@@ -147,6 +148,7 @@ const SLICE_SIZE = 12;
 export class ExplorePage {
   private readonly galleryRepository = inject(GALLERY_REPOSITORY);
   private readonly searchUseCase = inject(SearchDiscoveredImagesByTopic);
+  private readonly analytics = inject(ANALYTICS_PORT);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
   private readonly transloco = inject(TranslocoService);
@@ -195,6 +197,7 @@ export class ExplorePage {
   }
 
   protected onTopicSelected(topic: ImageTopicId): void {
+    this.analytics.track({ name: 'explore_topic_selected', topic });
     this.selectedTopic.set(topic);
     this.requestedPage.set(1);
     this.pool.set([]);
@@ -208,6 +211,9 @@ export class ExplorePage {
     // In-flight guard — ignore repeated clicks while a page fetch is already running
     // (spec Edge Case: rapid clicks must never flood duplicate requests).
     if (this.searchResource.isLoading()) return;
+
+    const topic = this.selectedTopic();
+    if (topic) this.analytics.track({ name: 'explore_see_more_clicked', topic });
 
     if (this.pool().length > 0) {
       this.advance();

@@ -27,6 +27,7 @@ import { EmptyState } from '../../../../shared/ui/empty-state/empty-state';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { FallbackImage } from '../../../../shared/ui/fallback-image/fallback-image';
 import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer';
+import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
 
 @Component({
   selector: 'orbit-astronomy-page',
@@ -89,7 +90,7 @@ import { DetailDrawer } from '../../../../shared/ui/detail-drawer/detail-drawer'
       </orbit-stack>
     </orbit-container>
 
-    <orbit-detail-drawer [content]="openDetail()" (closed)="openDetail.set(null)" />
+    <orbit-detail-drawer [content]="openDetail()" source="astronomy" (closed)="openDetail.set(null)" />
   `,
 })
 export class AstronomyPage {
@@ -101,6 +102,7 @@ export class AstronomyPage {
   private readonly transloco = inject(TranslocoService);
   private readonly getToday = inject(GetTodayAstronomicalObservation);
   private readonly getByDate = inject(GetAstronomicalObservationByDate);
+  private readonly analytics = inject(ANALYTICS_PORT);
 
   protected readonly today = CalendarDate.today();
 
@@ -134,6 +136,7 @@ export class AstronomyPage {
   // save and restore focus to whatever triggered it automatically in a real browser
   // (research.md §1) — this signal only needs to carry the content to show.
   protected readonly openDetail = signal<MediaDetail | null>(null);
+  private lastTrackedDate: string | undefined;
 
   protected onImageClicked(): void {
     // .value() throws ResourceValueError when the resource is in error state — same guard
@@ -176,6 +179,16 @@ export class AstronomyPage {
         this.metaService.updateTag({ property: 'og:description', content: description });
         this.metaService.updateTag({ property: 'og:image', content: obs.media.url });
         this.metaService.updateTag({ property: 'og:type', content: 'article' });
+
+        // Dedupe guard — this effect reruns on every observation.* signal change, but a
+        // given successfully-loaded date should only ever count once as "viewed".
+        if (this.lastTrackedDate !== obs.date.value) {
+          this.lastTrackedDate = obs.date.value;
+          this.analytics.track({
+            name: 'observation_viewed',
+            isHistorical: obs.date.value !== this.today.value,
+          });
+        }
       } else {
         const defaultTitle = this.transloco.translate('astronomy.page.title.default');
         const defaultDesc = this.transloco.translate('astronomy.page.description.default');

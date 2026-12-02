@@ -26,6 +26,8 @@ import { NEO_REPOSITORY } from './features/near-earth-objects/domain/neo.reposit
 import { NasaNeoRepository } from './features/near-earth-objects/infrastructure/nasa-neo.repository';
 import { GALLERY_REPOSITORY } from './features/explore/domain/gallery.repository';
 import { NasaImageLibraryRepository } from './features/explore/infrastructure/nasa-image-library.repository';
+import { ANALYTICS_PORT } from './core/analytics/analytics.port';
+import { DefaultAnalyticsAdapter } from './core/analytics/default-analytics.adapter';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -45,6 +47,7 @@ export const appConfig: ApplicationConfig = {
     { provide: ASTRONOMY_REPOSITORY, useClass: NasaAstronomyRepository },
     { provide: NEO_REPOSITORY, useClass: NasaNeoRepository },
     { provide: GALLERY_REPOSITORY, useClass: NasaImageLibraryRepository },
+    { provide: ANALYTICS_PORT, useClass: DefaultAnalyticsAdapter },
     provideTransloco({
       config: {
         availableLangs: [...environment.supportedLocales],
