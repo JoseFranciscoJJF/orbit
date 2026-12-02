@@ -48,6 +48,10 @@ import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
   template: `
     <orbit-container size="wide">
       <orbit-stack gap="var(--space-6)">
+        @if (!dateParam()) {
+          <p class="orbit-astronomy__intro">{{ 'astronomy.intro' | transloco }}</p>
+        }
+
         <orbit-date-navigator
           [date]="currentDate()"
           [maxDate]="today"
@@ -92,6 +96,17 @@ import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
 
     <orbit-detail-drawer [content]="openDetail()" source="astronomy" (closed)="openDetail.set(null)" />
   `,
+  styles: [
+    `
+      .orbit-astronomy__intro {
+        max-width: 60ch;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        line-height: var(--line-height-relaxed);
+        margin: 0;
+      }
+    `,
+  ],
 })
 export class AstronomyPage {
   private readonly route = inject(ActivatedRoute);
@@ -106,7 +121,7 @@ export class AstronomyPage {
 
   protected readonly today = CalendarDate.today();
 
-  private readonly dateParam = toSignal(
+  protected readonly dateParam = toSignal(
     this.route.paramMap.pipe(map((p) => p.get('date'))),
     { initialValue: null },
   );

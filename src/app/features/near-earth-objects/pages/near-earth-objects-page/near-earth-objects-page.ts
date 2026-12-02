@@ -44,6 +44,7 @@ import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
       <orbit-stack gap="var(--space-6)">
 
         <h1 class="orbit-neo__heading">{{ 'neo.heading' | transloco }}</h1>
+        <p class="orbit-neo__intro">{{ 'neo.intro' | transloco }}</p>
 
         <nav class="orbit-neo-week-nav" [attr.aria-label]="'neo.week-nav.aria' | transloco">
           <button
@@ -117,6 +118,14 @@ import { ANALYTICS_PORT } from '../../../../core/analytics/analytics.port';
         font-family: var(--font-family-serif);
         font-weight: var(--font-weight-semibold);
         color: var(--color-text-primary);
+        margin: 0;
+      }
+
+      .orbit-neo__intro {
+        max-width: 60ch;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        line-height: var(--line-height-relaxed);
         margin: 0;
       }
 

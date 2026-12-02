@@ -39,6 +39,7 @@ const SLICE_SIZE = 12;
     <orbit-container size="wide">
       <orbit-stack gap="var(--space-6)">
         <h1 class="orbit-explore__heading">{{ 'explore.heading' | transloco }}</h1>
+        <p class="orbit-explore__intro">{{ 'explore.intro' | transloco }}</p>
 
         <orbit-topic-picker [selected]="selectedTopic()" (topicSelected)="onTopicSelected($event)" />
 
@@ -97,6 +98,14 @@ const SLICE_SIZE = 12;
   `,
   styles: [
     `
+      .orbit-explore__intro {
+        max-width: 60ch;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        line-height: var(--line-height-relaxed);
+        margin: 0;
+      }
+
       .orbit-explore__heading {
         font-size: var(--font-size-2xl);
         font-family: var(--font-family-serif);

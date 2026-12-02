@@ -61,6 +61,7 @@
     "loading": "A carregar…"
   },
   "astronomy": {
+    "intro": "Uma imagem do universo, todos os dias, com explicação científica real.",
     "page.title.default": "ORBIT — Astronomia",
     "page.description.default": "Fotografia astronómica do dia pela NASA — descubra o universo através dos olhos da ciência.",
     "date-navigator.aria": "Navegar por data",
@@ -75,6 +76,7 @@
   },
   "neo": {
     "heading": "Objetos Próximos da Terra",
+    "intro": "Todos os dias, a NASA regista milhares de objetos que passam perto da Terra. A maioria nunca representa risco — o ORBIT mostra-os tal como a ciência os classifica, sem alarmismo.",
     "page.title.default": "ORBIT — Objetos Próximos da Terra",
     "page.description.default": "Asteroides e cometas próximos da Terra rastreados pela NASA — distâncias, tamanhos e avaliação de risco científica.",
     "hazard.potentially-hazardous": "Potencialmente Perigoso",
@@ -111,6 +113,7 @@
   },
   "explore": {
     "heading": "Explorar por tópico",
+    "intro": "Uma janela aberta para o arquivo visual da NASA. Escolhe um tópico e deixa-te surpreender.",
     "page.title": "ORBIT — Explorar",
     "page.description": "Explore imagens reais da NASA por tema — a Lua, Marte, o Sol, auroras e mais.",
     "topic-picker.aria": "Escolher tópico",

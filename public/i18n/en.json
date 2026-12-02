@@ -61,7 +61,8 @@
     "loading": "Loading…"
   },
   "astronomy": {
-    "page.title.default": "ORBIT — Astronomy",
+    "intro": "An image of the universe, every day, with real scientific explanation.",
+  "page.title.default": "ORBIT — Astronomy",
     "page.description.default": "NASA's Astronomy Picture of the Day — discover the universe through the eyes of science.",
     "date-navigator.aria": "Navigate by date",
     "date-navigator.prev": "← Previous",
@@ -75,6 +76,7 @@
   },
   "neo": {
     "heading": "Near-Earth Objects",
+  "intro": "Every day, NASA records thousands of objects passing near Earth. Most never pose any risk — ORBIT shows them exactly as science classifies them, without sensationalism.",
     "page.title.default": "ORBIT — Near-Earth Objects",
     "page.description.default": "Asteroids and comets near Earth tracked by NASA — distances, sizes, and scientific risk assessment.",
     "hazard.potentially-hazardous": "Potentially Hazardous",
@@ -111,6 +113,7 @@
   },
   "explore": {
     "heading": "Explore by topic",
+  "intro": "An open window into NASA's visual archive. Pick a topic and let yourself be surprised.",
     "page.title": "ORBIT — Explore",
     "page.description": "Explore real NASA images by subject — the Moon, Mars, the Sun, auroras and more.",
     "topic-picker.aria": "Choose topic",
