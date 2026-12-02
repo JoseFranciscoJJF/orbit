@@ -2,6 +2,7 @@ import { Env } from '../env';
 import { searchImagesByTopic, getFullImageUrl } from '../nasa/nasa-image-library.client';
 import { IMAGE_TOPIC_QUERIES, isKnownTopic } from '../nasa/image-topic-queries';
 import { errorResponse } from '../lib/error';
+import { logProviderError } from '../lib/logger';
 
 export async function handleImages(
   env: Env,
@@ -38,6 +39,7 @@ export async function handleImages(
 
     return errorResponse(404, 'NOT_FOUND', 'Not found', `Unknown images path: ${pathname}`, traceId);
   } catch (err: unknown) {
+    logProviderError('nasa-image-library', traceId, err);
     const status = (err as { status?: number }).status;
     if (status === 429) return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'NASA Image Library rate limit exceeded', traceId);
     if (status === 404) return errorResponse(404, 'PROVIDER_NOT_FOUND', 'Not found', 'No asset found for this image', traceId);

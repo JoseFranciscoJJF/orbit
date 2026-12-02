@@ -1,6 +1,7 @@
 import { Env } from '../env';
 import { translateText } from '../nasa/mymemory-translator.client';
 import { errorResponse } from '../lib/error';
+import { logProviderError } from '../lib/logger';
 
 // Target languages this app's own UI supports beyond English — the source language,
 // which is what NASA's own text always arrives in and is never itself a translation target.
@@ -39,6 +40,7 @@ export async function handleTranslate(
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: unknown) {
+    logProviderError('mymemory-translator', traceId, err);
     const status = (err as { status?: number }).status;
     if (status === 429) {
       return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'Translation provider daily quota exceeded', traceId);

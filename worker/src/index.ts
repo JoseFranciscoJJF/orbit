@@ -6,6 +6,7 @@ import { handleTranslate } from './routes/translate';
 import { corsHeaders } from './lib/cors';
 import { generateTraceId } from './lib/trace';
 import { errorResponse } from './lib/error';
+import { logRequest, logProviderError } from './lib/logger';
 
 // Only /translate takes a request body (the text to translate) — every other route is a
 // read, GET-only. Gating per-route here keeps the rest of the Worker's GET-only contract
@@ -31,6 +32,7 @@ export default {
       );
     }
 
+    const start = Date.now();
     let response: Response;
     try {
       if (pathname === '/apod') {
@@ -44,9 +46,14 @@ export default {
       } else {
         response = errorResponse(404, 'NOT_FOUND', 'Not found', `Path ${pathname} not found`, traceId);
       }
-    } catch {
+    } catch (err: unknown) {
+      // Only an unexpected bug in our own routing reaches here — every known provider
+      // failure is already caught and normalized inside the handle* functions below.
+      logProviderError('router', traceId, err);
       response = errorResponse(500, 'INTERNAL_ERROR', 'Internal error', 'An unexpected error occurred', traceId);
     }
+
+    logRequest({ traceId, method: request.method, pathname, status: response.status, durationMs: Date.now() - start });
 
     return withHeaders(response, { ...corsHeaders(origin), 'X-Request-ID': traceId });
   },

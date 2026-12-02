@@ -1,6 +1,7 @@
 import { Env } from '../env';
 import { fetchApod } from '../nasa/nasa-apod.client';
 import { errorResponse } from '../lib/error';
+import { logProviderError } from '../lib/logger';
 
 export async function handleApod(
   env: Env,
@@ -24,6 +25,7 @@ export async function handleApod(
       },
     });
   } catch (err: unknown) {
+    logProviderError('nasa-apod', traceId, err);
     const status = (err as { status?: number }).status;
     if (status === 429) return errorResponse(429, 'PROVIDER_RATE_LIMITED', 'Rate limited', 'NASA API rate limit exceeded', traceId);
     if (status === 404) return errorResponse(404, 'PROVIDER_NOT_FOUND', 'Not found', 'No observation found for this date', traceId);
