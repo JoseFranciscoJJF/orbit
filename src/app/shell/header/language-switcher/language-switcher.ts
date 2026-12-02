@@ -129,15 +129,18 @@ import { environment } from '../../../../environments/environment';
         z-index: var(--z-sticky);
 
         opacity: 0;
+        visibility: hidden;
         transform: translateY(-6px) scale(0.98);
         transform-origin: top right;
         pointer-events: none;
         transition:
           opacity var(--duration-base) var(--easing-decelerate),
-          transform var(--duration-base) var(--easing-decelerate);
+          transform var(--duration-base) var(--easing-decelerate),
+          visibility var(--duration-base) var(--easing-decelerate);
 
         &.is-open {
           opacity: 1;
+          visibility: visible;
           transform: translateY(0) scale(1);
           pointer-events: auto;
         }
