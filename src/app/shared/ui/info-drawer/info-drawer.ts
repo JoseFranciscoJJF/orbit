@@ -12,6 +12,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
   imports: [TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- Backdrop click-to-dismiss on the native dialog itself — Escape and focus-trap
+         are already handled natively by showModal() (research.md §1), not by this handler. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
     <dialog
       #dialog
       class="orbit-info-drawer"

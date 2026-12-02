@@ -147,15 +147,16 @@ export class MediaViewer {
     this.showHd() && this.hdUrl() ? this.hdUrl()! : this.url(),
   );
 
+  // Only ever trust a URL we built ourselves from a captured YouTube video ID — never
+  // the raw `url` straight from the NASA API. An unrecognised video URL falls back to
+  // 'about:blank' instead of bypassing Angular's sanitiser for an untrusted external string.
   protected readonly embedUrl = computed((): SafeResourceUrl => {
     const url = this.url();
-    const watchMatch = url.match(/youtube\.com\/watch\?.*v=([^&]+)/);
-    const rawEmbed = watchMatch
-      ? `https://www.youtube.com/embed/${watchMatch[1]}`
-      : url.match(/youtu\.be\/([^?]+)/)
-        ? `https://www.youtube.com/embed/${url.match(/youtu\.be\/([^?]+)/)![1]}`
-        : url;
-    return this.sanitizer.bypassSecurityTrustResourceUrl(rawEmbed);
+    const videoId =
+      url.match(/youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]+)/)?.[1] ??
+      url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/)?.[1];
+    const safeEmbed = videoId ? `https://www.youtube.com/embed/${videoId}` : 'about:blank';
+    return this.sanitizer.bypassSecurityTrustResourceUrl(safeEmbed);
   });
 
   protected onLoad(event: Event): void {

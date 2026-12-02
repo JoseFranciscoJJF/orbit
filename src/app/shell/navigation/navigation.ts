@@ -48,6 +48,9 @@ const NAV_ITEMS: readonly NavItem[] = [
       </svg>
     </button>
 
+    <!-- Decorative backdrop, click-to-dismiss only — Escape (onEscape) is the keyboard
+         equivalent, not a key handler on this scrim itself. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
     <div class="orbit-navigation__backdrop" [class.is-open]="open()" (click)="open.set(false)"></div>
 
     <nav

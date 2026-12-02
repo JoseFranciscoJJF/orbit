@@ -10,6 +10,9 @@ import { TranslatableText } from '../translatable-text/translatable-text';
   imports: [MediaViewer, TranslocoPipe, TranslatableText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- Backdrop click-to-dismiss on the native dialog itself — Escape and focus-trap
+         are already handled natively by showModal() (research.md §1), not by this handler. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
     <dialog
       #dialog
       class="orbit-detail-drawer"
