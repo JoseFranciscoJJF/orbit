@@ -27,6 +27,27 @@ export interface NeoWsCloseApproachDto {
   orbiting_body: string;
 }
 
+// NeoWs embeds our own api_key query param back into response bodies in more than one
+// place — not just the feed's top-level `links.next`/`links.previous` (first fix,
+// 2026-12-03), but also a `links.self` on every single object inside
+// `near_earth_objects` (found immediately after, same day, re-testing the *fixed*
+// version against a real Preview deployment — the per-object leak survived the first
+// fix because that fix only reconstructed the feed wrapper, not the objects inside it).
+// One allowlist function, reused for both the feed's per-object entries and the
+// single-object lookup, so there is exactly one place that decides what a
+// "NeoWsObjectDto" is allowed to contain.
+function sanitizeNeoObject(raw: NeoWsObjectDto): NeoWsObjectDto {
+  return {
+    id: raw.id,
+    name: raw.name,
+    absolute_magnitude_h: raw.absolute_magnitude_h,
+    estimated_diameter: raw.estimated_diameter,
+    is_potentially_hazardous_asteroid: raw.is_potentially_hazardous_asteroid,
+    is_sentry_object: raw.is_sentry_object,
+    close_approach_data: raw.close_approach_data,
+  };
+}
+
 export async function fetchNeoFeed(env: Env, start: string, end: string): Promise<NeoWsFeedDto> {
   const url = new URL('https://api.nasa.gov/neo/rest/v1/feed');
   url.searchParams.set('api_key', env.NASA_API_KEY);
@@ -38,14 +59,11 @@ export async function fetchNeoFeed(env: Env, start: string, end: string): Promis
     throw Object.assign(new Error('NASA NeoWs feed request failed'), { status: response.status });
   }
   const raw = (await response.json()) as NeoWsFeedDto;
-  // NeoWs echoes the request URL — including our own api_key query param — back in
-  // `links.next`/`links.previous` on every feed response. `NeoWsFeedDto` never declared
-  // that field and nothing in this app reads it, but the route handler used to
-  // JSON.stringify() the raw object straight through, leaking the real key to any
-  // client (found live on the first real Vercel deployment, 2026-12-03). Returning an
-  // explicit allowlist of fields — not a type cast — is what actually prevents this,
-  // since a TS interface doesn't strip extra runtime properties by itself.
-  return { near_earth_objects: raw.near_earth_objects, element_count: raw.element_count };
+  const near_earth_objects: Record<string, NeoWsObjectDto[]> = {};
+  for (const [date, objects] of Object.entries(raw.near_earth_objects)) {
+    near_earth_objects[date] = objects.map(sanitizeNeoObject);
+  }
+  return { near_earth_objects, element_count: raw.element_count };
 }
 
 export async function fetchNeoById(env: Env, id: string): Promise<NeoWsObjectDto> {
@@ -56,18 +74,5 @@ export async function fetchNeoById(env: Env, id: string): Promise<NeoWsObjectDto
   if (!response.ok) {
     throw Object.assign(new Error('NASA NeoWs lookup request failed'), { status: response.status });
   }
-  const raw = (await response.json()) as NeoWsObjectDto;
-  // Same allowlist precaution as fetchNeoFeed() above — this endpoint doesn't return a
-  // `links` field with the key today, but NeoWs's own `orbital_data` block (not declared
-  // in NeoWsObjectDto, never used by this app either) is exactly the kind of extra,
-  // unvetted field that a straight passthrough would leak if NASA ever changes it.
-  return {
-    id: raw.id,
-    name: raw.name,
-    absolute_magnitude_h: raw.absolute_magnitude_h,
-    estimated_diameter: raw.estimated_diameter,
-    is_potentially_hazardous_asteroid: raw.is_potentially_hazardous_asteroid,
-    is_sentry_object: raw.is_sentry_object,
-    close_approach_data: raw.close_approach_data,
-  };
+  return sanitizeNeoObject((await response.json()) as NeoWsObjectDto);
 }
