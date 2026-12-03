@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": "/api/v1" },
+    { "source": "/((?!api/).*)", "destination": "/api" }
+  ],
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "dist/orbit/server/**"
+    }
+  }
+}

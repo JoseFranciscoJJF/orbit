@@ -37,7 +37,15 @@ export async function fetchNeoFeed(env: Env, start: string, end: string): Promis
   if (!response.ok) {
     throw Object.assign(new Error('NASA NeoWs feed request failed'), { status: response.status });
   }
-  return response.json() as Promise<NeoWsFeedDto>;
+  const raw = (await response.json()) as NeoWsFeedDto;
+  // NeoWs echoes the request URL — including our own api_key query param — back in
+  // `links.next`/`links.previous` on every feed response. `NeoWsFeedDto` never declared
+  // that field and nothing in this app reads it, but the route handler used to
+  // JSON.stringify() the raw object straight through, leaking the real key to any
+  // client (found live on the first real Vercel deployment, 2026-12-03). Returning an
+  // explicit allowlist of fields — not a type cast — is what actually prevents this,
+  // since a TS interface doesn't strip extra runtime properties by itself.
+  return { near_earth_objects: raw.near_earth_objects, element_count: raw.element_count };
 }
 
 export async function fetchNeoById(env: Env, id: string): Promise<NeoWsObjectDto> {
@@ -48,5 +56,18 @@ export async function fetchNeoById(env: Env, id: string): Promise<NeoWsObjectDto
   if (!response.ok) {
     throw Object.assign(new Error('NASA NeoWs lookup request failed'), { status: response.status });
   }
-  return response.json() as Promise<NeoWsObjectDto>;
+  const raw = (await response.json()) as NeoWsObjectDto;
+  // Same allowlist precaution as fetchNeoFeed() above — this endpoint doesn't return a
+  // `links` field with the key today, but NeoWs's own `orbital_data` block (not declared
+  // in NeoWsObjectDto, never used by this app either) is exactly the kind of extra,
+  // unvetted field that a straight passthrough would leak if NASA ever changes it.
+  return {
+    id: raw.id,
+    name: raw.name,
+    absolute_magnitude_h: raw.absolute_magnitude_h,
+    estimated_diameter: raw.estimated_diameter,
+    is_potentially_hazardous_asteroid: raw.is_potentially_hazardous_asteroid,
+    is_sentry_object: raw.is_sentry_object,
+    close_approach_data: raw.close_approach_data,
+  };
 }
